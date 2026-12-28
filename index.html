@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>İkiDil</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#101827;color:#f5f7fb;font:16px system-ui,-apple-system,sans-serif}
+main{max-width:620px;margin:auto;padding:28px 18px 50px}.brand{font-size:32px;font-weight:800;letter-spacing:-1px}.brand span{color:#66e0b5}
+p{color:#b9c5d5;line-height:1.5}.panel{background:#1b293b;border:1px solid #304258;border-radius:18px;padding:18px;margin:18px 0}
+label{display:block;margin:12px 0 6px;color:#cbd5e1}select,input,button{width:100%;padding:13px;border-radius:11px;border:1px solid #40536b;background:#111d2d;color:#fff;font:inherit}
+button{background:#58d6ac;color:#092319;font-weight:750;border:0;margin-top:12px}button.secondary{background:#304258;color:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.status{padding:10px;border-radius:10px;background:#111d2d;color:#b9c5d5;margin-top:12px}.captions{min-height:130px;white-space:pre-wrap;line-height:1.6}.small{font-size:13px;color:#91a2b8}
+</style>
+</head>
+<body><main>
+<div class="brand">İki<span>Dil</span> 🌐</div>
+<p>Birbirinizin gerçek sesini duyun, konuşmaların çevrilmiş altyazılarını görün.</p>
+<div class="panel">
+<label for="lang">Benim konuştuğum dil</label>
+<select id="lang"><option value="tr-TR">Türkçe</option><option value="en-US">English</option></select>
+<div class="row">
+<button id="create">Oda oluştur</button><button id="join" class="secondary">Odaya katıl</button>
+</div>
+<label for="room">Oda kodu</label><input id="room" placeholder="Arkadaşının verdiği kod">
+<div id="status" class="status">Henüz bağlantı kurulmadı.</div>
+</div>
+<div class="panel">
+<strong>Canlı altyazılar</strong>
+<div id="captions" class="captions">Konuşma algılandığında altyazılar burada görünür.</div>
+<button id="listen" class="secondary">Altyazıyı başlat</button>
+<p class="small">Not: Bu deneysel prototiptir. iPhone Safari konuşma tanıma desteği sınırlı olabilir. Çeviri ve bağlantı her ağda çalışmayabilir.</p>
+</div>
+</main>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);let peer,conn,recognition;
+function status(t){$('status').textContent=t}
+function setup(id){peer=new Peer(id);peer.on('open',id=>{ $('room').value=id;status('Oda hazır. Bu kodu arkadaşınla paylaş.');});peer.on('connection',c=>{conn=c;wire();status('Arkadaşın bağlandı.');});peer.on('error',e=>status('Bağlantı hatası: '+e.type));}
+function wire(){conn.on('open',()=>status('Bağlandınız! Sesli görüşme için ayrıca arama bağlantısı kurulmalı.'));conn.on('data',d=>{$('captions').textContent=d;});}
+$('create').onclick=()=>{if(!window.Peer){status('Bağlantı kütüphanesi yüklenemedi.');return;}setup();};
+$('join').onclick=()=>{const id=$('room').value.trim();if(!id){status('Önce oda kodunu yaz.');return;}peer=new Peer();peer.on('open',()=>{conn=peer.connect(id);wire();});peer.on('error',e=>status('Bağlantı hatası: '+e.type));};
+$('listen').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){status('Bu tarayıcı konuşma tanımayı desteklemiyor.');return;}recognition=new SR();recognition.lang=$('lang').value;recognition.continuous=true;recognition.interimResults=true;recognition.onresult=e=>{let s='';for(let i=e.resultIndex;i<e.results.length;i++)s+=e.results[i][0].transcript+' ';$('captions').textContent=s;if(conn&&conn.open)conn.send(s);};recognition.onerror=e=>status('Altyazı hatası: '+e.error);recognition.start();status('Konuşma tanıma başladı.');};
+</script>
+</body></html>
