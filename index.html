@@ -1,45 +1,218 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>İkiDil</title>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
-:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#101827;color:#f5f7fb;font:16px system-ui,-apple-system,sans-serif}
-main{max-width:620px;margin:auto;padding:28px 18px 50px}.brand{font-size:32px;font-weight:800;letter-spacing:-1px}.brand span{color:#66e0b5}
-p{color:#b9c5d5;line-height:1.5}.panel{background:#1b293b;border:1px solid #304258;border-radius:18px;padding:18px;margin:18px 0}
-label{display:block;margin:12px 0 6px;color:#cbd5e1}select,input,button{width:100%;padding:13px;border-radius:11px;border:1px solid #40536b;background:#111d2d;color:#fff;font:inherit}
-button{background:#58d6ac;color:#092319;font-weight:750;border:0;margin-top:12px}button.secondary{background:#304258;color:#fff}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.status{padding:10px;border-radius:10px;background:#111d2d;color:#b9c5d5;margin-top:12px}.captions{min-height:130px;white-space:pre-wrap;line-height:1.6}.small{font-size:13px;color:#91a2b8}
+body{font-family:Arial;background:#101827;color:white;text-align:center;padding:20px}
+main{max-width:450px;margin:auto}
+.card{background:#1e293b;padding:20px;border-radius:18px;margin:15px 0}
+button,select,input{padding:13px;border:0;border-radius:10px;margin:6px;font-size:16px}
+button{background:#38bdf8;color:#082f49;font-weight:bold}
+input{width:80%;box-sizing:border-box}
+#captions{background:#0f172a;padding:15px;border-radius:12px;min-height:100px;text-align:left}
+.small{color:#cbd5e1;font-size:13px}
 </style>
 </head>
-<body><main>
-<div class="brand">İki<span>Dil</span> 🌐</div>
-<p>Birbirinizin gerçek sesini duyun, konuşmaların çevrilmiş altyazılarını görün.</p>
-<div class="panel">
-<label for="lang">Benim konuştuğum dil</label>
-<select id="lang"><option value="tr-TR">Türkçe</option><option value="en-US">English</option></select>
-<div class="row">
-<button id="create">Oda oluştur</button><button id="join" class="secondary">Odaya katıl</button>
+<body>
+<main>
+<h1>🌍 İkiDil</h1>
+<p>Birbirinizin sesini duyun, çevirileri altyazıdan takip edin.</p>
+
+<div class="card">
+<select id="language">
+<option value="tr">Türkçe konuşuyorum</option>
+<option value="en">I speak English</option>
+</select>
+<br>
+<button onclick="createRoom()">Oda oluştur</button>
+<br>
+<input id="roomCode" placeholder="Oda kodunu gir">
+<button onclick="joinRoom()">Odaya katıl</button>
+<p id="code"></p>
+<button onclick="copyCode()">Kodu kopyala</button>
 </div>
-<label for="room">Oda kodu</label><input id="room" placeholder="Arkadaşının verdiği kod">
-<div id="status" class="status">Henüz bağlantı kurulmadı.</div>
+
+<div class="card">
+<button onclick="startAudio()">🎙️ Sesli bağlantıyı başlat</button>
+<button onclick="startCaptions()">Altyazıyı başlat</button>
+<button onclick="stopAll()">Bağlantıyı kapat</button>
+<p id="status">Bağlantı bekleniyor...</p>
 </div>
-<div class="panel">
-<strong>Canlı altyazılar</strong>
-<div id="captions" class="captions">Konuşma algılandığında altyazılar burada görünür.</div>
-<button id="listen" class="secondary">Altyazıyı başlat</button>
-<p class="small">Not: Bu deneysel prototiptir. iPhone Safari konuşma tanıma desteği sınırlı olabilir. Çeviri ve bağlantı her ağda çalışmayabilir.</p>
+
+<div class="card">
+<h3>💬 Canlı altyazılar</h3>
+<div id="captions">Konuşmalar burada görünecek.</div>
 </div>
+
+<p class="small">Mikrofon izni gereklidir. Ses karşı tarafa orijinal hâliyle iletilir. Çeviri metinleri harici bir çeviri servisine gönderilir.</p>
 </main>
-<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+
 <script>
-const $=id=>document.getElementById(id);let peer,conn,recognition;
-function status(t){$('status').textContent=t}
-function setup(id){peer=new Peer(id);peer.on('open',id=>{ $('room').value=id;status('Oda hazır. Bu kodu arkadaşınla paylaş.');});peer.on('connection',c=>{conn=c;wire();status('Arkadaşın bağlandı.');});peer.on('error',e=>status('Bağlantı hatası: '+e.type));}
-function wire(){conn.on('open',()=>status('Bağlandınız! Sesli görüşme için ayrıca arama bağlantısı kurulmalı.'));conn.on('data',d=>{$('captions').textContent=d;});}
-$('create').onclick=()=>{if(!window.Peer){status('Bağlantı kütüphanesi yüklenemedi.');return;}setup();};
-$('join').onclick=()=>{const id=$('room').value.trim();if(!id){status('Önce oda kodunu yaz.');return;}peer=new Peer();peer.on('open',()=>{conn=peer.connect(id);wire();});peer.on('error',e=>status('Bağlantı hatası: '+e.type));};
-$('listen').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){status('Bu tarayıcı konuşma tanımayı desteklemiyor.');return;}recognition=new SR();recognition.lang=$('lang').value;recognition.continuous=true;recognition.interimResults=true;recognition.onresult=e=>{let s='';for(let i=e.resultIndex;i<e.results.length;i++)s+=e.results[i][0].transcript+' ';$('captions').textContent=s;if(conn&&conn.open)conn.send(s);};recognition.onerror=e=>status('Altyazı hatası: '+e.error);recognition.start();status('Konuşma tanıma başladı.');};
+let peer=null, stream=null, dataConn=null;
+let roomId="", remoteId="";
+let recognition=null;
+let audioStarted=false;
+
+function randomCode(){
+ return Math.random().toString(36).substring(2,8).toUpperCase();
+}
+
+function setStatus(t){
+ document.getElementById("status").textContent=t;
+}
+
+function createRoom(){
+ roomId="ikidil-"+randomCode().toLowerCase();
+ document.getElementById("roomCode").value=roomId;
+ document.getElementById("code").textContent="Oda kodun: "+roomId;
+ peer=new Peer(roomId);
+ setupPeer();
+ setStatus("Oda oluşturuluyor...");
+}
+
+function joinRoom(){
+ roomId=document.getElementById("roomCode").value.trim();
+ if(!roomId){setStatus("Önce oda kodunu gir.");return;}
+ peer=new Peer();
+ setupPeer();
+ setStatus("Odaya bağlanılıyor...");
+}
+
+function setupPeer(){
+ peer.on("open",id=>{
+  setStatus("Hazır. Kodunu arkadaşınla paylaş.");
+  if(id!==roomId){
+   remoteId=roomId;
+   dataConn=peer.connect(remoteId);
+   setupData(dataConn);
+  }
+ });
+ peer.on("connection",conn=>{
+  dataConn=conn;
+  setupData(conn);
+ });
+ peer.on("call",call=>{
+  remoteId=call.peer;
+  if(stream){
+   call.answer(stream);
+  }else{
+   navigator.mediaDevices.getUserMedia({audio:true}).then(s=>{
+    stream=s;
+    call.answer(stream);
+    playIncoming(call);
+   }).catch(()=>setStatus("Mikrofon izni verilmedi."));
+  }
+  playIncoming(call);
+ });
+ peer.on("error",e=>setStatus("Bağlantı hatası: "+e.type));
+}
+
+function setupData(conn){
+ conn.on("open",()=>setStatus("Karşı tarafla bağlantı kuruldu."));
+ conn.on("data",data=>{
+  if(data.type==="caption"){
+   addCaption("Arkadaşın: "+data.text);
+  }
+ });
+}
+
+async function startAudio(){
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({audio:true});
+  audioStarted=true;
+  setStatus("Mikrofon açıldı.");
+  if(remoteId){
+   const call=peer.call(remoteId,stream);
+   playIncoming(call);
+  }
+ }catch(e){
+  setStatus("Mikrofon açılamadı. Siteye mikrofon izni ver.");
+ }
+}
+
+function playIncoming(call){
+ call.on("stream",remoteStream=>{
+  let audio=document.createElement("audio");
+  audio.srcObject=remoteStream;
+  audio.autoplay=true;
+  audio.playsInline=true;
+  document.body.appendChild(audio);
+  audio.play().catch(()=>setStatus("Sesi duymak için ekrana dokun."));
+ });
+}
+
+function copyCode(){
+ const code=document.getElementById("roomCode").value;
+ if(code)navigator.clipboard.writeText(code);
+}
+
+function addCaption(text){
+ const box=document.getElementById("captions");
+ box.innerHTML+="<p>"+escapeHtml(text)+"</p>";
+ box.scrollTop=box.scrollHeight;
+}
+
+function escapeHtml(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+async function translateText(text,from,to){
+ try{
+  const url="https://api.mymemory.translated.net/get?q="+
+   encodeURIComponent(text)+"&langpair="+from+"|"+to;
+  const response=await fetch(url);
+  const result=await response.json();
+  return result.responseData.translatedText||text;
+ }catch(e){return text;}
+}
+
+function startCaptions(){
+ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SpeechRecognition){
+  setStatus("Bu tarayıcı canlı konuşma tanımayı desteklemiyor. Chrome veya desteklenen başka bir tarayıcı gerekebilir.");
+  return;
+ }
+ if(recognition)recognition.stop();
+
+ recognition=new SpeechRecognition();
+ recognition.lang=document.getElementById("language").value==="tr"?"tr-TR":"en-US";
+ recognition.continuous=true;
+ recognition.interimResults=false;
+
+ recognition.onresult=async event=>{
+  const text=event.results[event.results.length-1][0].transcript;
+  const from=document.getElementById("language").value;
+  const to=from==="tr"?"en":"tr";
+  const translated=await translateText(text,from,to);
+  addCaption("Sen: "+translated);
+  if(dataConn&&dataConn.open){
+   dataConn.send({type:"caption",text:translated});
+  }
+ };
+ recognition.onerror=()=>setStatus("Konuşma tanıma hatası. Tarayıcı izinlerini kontrol et.");
+ recognition.onend=()=>{
+  if(recognition){
+   try{recognition.start();}catch(e){}
+  }
+ };
+ try{
+  recognition.start();
+  setStatus("Canlı altyazı dinliyor...");
+ }catch(e){setStatus("Altyazı başlatılamadı.");}
+}
+
+function stopAll(){
+ if(recognition){recognition.onend=null;recognition.stop();recognition=null;}
+ if(stream)stream.getTracks().forEach(track=>track.stop());
+ if(peer)peer.destroy();
+ peer=null;stream=null;dataConn=null;remoteId="";
+ setStatus("Bağlantı kapatıldı.");
+}
 </script>
-</body></html>
+</body>
+</html>
