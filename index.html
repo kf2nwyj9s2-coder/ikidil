@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fff0f6">
-<meta name="app-version" content="20261229-fixed-surprise">
+<meta name="app-version" content="20261229-surprise-fixed-v2">
 <title>İkiDil</title>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
@@ -61,9 +61,9 @@ button:active{transform:scale(.98)}
 @media(min-width:520px){body{padding-top:30px}.hero{padding-top:28px}}
 
 .tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}.tabs button{padding:10px 14px;font-size:12px}.extra-screen[hidden]{display:none!important}
-.hug-scene{height:340px;position:relative;overflow:hidden;border:1px solid #f2ccdc;border-radius:22px;background:radial-gradient(circle at 50% 15%,#fff9 0 8%,transparent 30%),linear-gradient(135deg,#fbd9e7,#f8e9f1 55%,#e8e0f5)}
+.hug-scene{height:340px;position:relative;overflow:hidden;border:1px solid #f2ccdc;border-radius:22px;background:radial-gradient(ellipse at 50% 100%,#d9b5d866 0 8%,transparent 48%),radial-gradient(circle at 18% 22%,#fff 0 2px,transparent 3px),radial-gradient(circle at 78% 34%,#fff9 0 3px,transparent 4px),radial-gradient(circle at 50% 15%,#fff9 0 8%,transparent 30%),linear-gradient(145deg,#fbd9e7,#fff0f5 48%,#e2e8f8);box-shadow:inset 0 2px 18px #fff9,inset 0 -18px 35px #c18eaa22}
 .hug-scene:before{content:'✿  ♡  ✿';position:absolute;top:15px;left:0;right:0;text-align:center;color:#d68baa;font-size:22px;letter-spacing:15px}
-.friend-character{position:absolute;top:115px;width:clamp(88px,25vw,120px);height:clamp(88px,25vw,120px);border-radius:50%;display:grid;place-items:center;font-size:66px;touch-action:none;user-select:none;cursor:grab;box-shadow:0 8px 20px #98627a22;transition:left .55s ease,top .55s ease,transform .4s ease}.friend-character:active{cursor:grabbing}.dog-character{left:7%;background:#fff0c9}.ray-character{right:7%;background:#dceafa}.ray-character svg{width:88%;height:75%}.hug-hint{position:absolute;bottom:15px;left:0;right:0;text-align:center;font-size:12px;color:#986b82}.hug-scene.hugging .friend-character{transform:scale(1.08)}
+.friend-character{position:absolute;top:115px;width:clamp(88px,25vw,120px);height:clamp(88px,25vw,120px);border-radius:42% 48% 44% 50%;display:grid;place-items:center;font-size:68px;touch-action:none;user-select:none;cursor:grab;box-shadow:0 15px 22px #98627a30,inset 0 5px 12px #fff9,inset 0 -8px 13px #9c789322;filter:drop-shadow(0 7px 5px #86617a22);transition:left .35s ease,top .35s ease,transform .4s ease;animation:friendFloat 2.8s ease-in-out infinite;z-index:2}.friend-character:active{cursor:grabbing;animation-play-state:paused}.dog-character{left:7%;background:radial-gradient(circle at 32% 22%,#fff8 0 12%,transparent 36%),linear-gradient(145deg,#fff4d6,#f5d9a7);text-shadow:0 5px 5px #93633b55}.ray-character{right:7%;background:radial-gradient(circle at 32% 22%,#fff9 0 12%,transparent 38%),linear-gradient(145deg,#e8f4ff,#c3d8f1);text-shadow:0 5px 5px #587ba455}.ray-character svg{width:88%;height:75%;filter:drop-shadow(0 7px 4px #55769b55)}.hug-hint{position:absolute;bottom:15px;left:0;right:0;text-align:center;font-size:12px;color:#986b82}.hug-scene.hugging .friend-character{transform:scale(1.08);animation:none}@keyframes friendFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
 .float-heart{position:absolute;z-index:4;pointer-events:none;animation:heartRise 1.8s ease-out forwards;font-size:23px}@keyframes heartRise{0%{opacity:0;transform:translateY(12px) scale(.6)}25%{opacity:1}100%{opacity:0;transform:translateY(-125px) scale(1.25)}}
 .secret-panel{text-align:center;padding:20px 8px 5px;animation:fadeUp .6s ease}.secret-panel input{max-width:240px;text-align:center;margin:5px auto 10px}.secret-panel button{display:block;margin:auto}.envelope-panel{text-align:center;padding:18px 5px}.envelope-button{font-size:82px;background:transparent;box-shadow:none;padding:5px;animation:envelopeBob 1.8s ease-in-out infinite}@keyframes envelopeBob{50%{transform:translateY(-8px) rotate(3deg)}}
 .letter{white-space:pre-wrap;text-align:left;background:#fffaf4;border:1px solid #efd7df;border-radius:18px;padding:20px;line-height:1.7;color:#654657;animation:fadeUp .7s ease;margin-top:14px}.letter[hidden]{display:none}@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -197,7 +197,7 @@ function setUiLanguage(lang){
   uiLang=lang;
   document.documentElement.lang=lang;
   const ids={heroTitle:"heroTitle",heroText:"heroText",roomTitle:"roomTitle",speechLabel:"speechLabel",codeLabel:"codeLabel",roomNote:"roomNote",callTitle:"callTitle",audioNote:"audioNote",captionTitle:"captionTitle",captionNote:"captionNote",footerText:"footer"};
-  Object.keys(ids).forEach(k=>$(ids[k]).textContent=t(k));
+  Object.entries(ids).forEach(([key,id])=>$(id).textContent=t(key==="footerText"?"footer":key));
   $("uiToggle").textContent=t("toggle");
   $("createBtn").textContent=t("create");
   $("joinBtn").textContent=t("join");
