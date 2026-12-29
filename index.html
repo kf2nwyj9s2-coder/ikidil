@@ -9,9 +9,9 @@
 <style>
 :root{--pink:#f7a9c4;--deep:#9d426b;--ink:#58384a;--soft:#fff8fb;--line:#f4d8e4;--muted:#9b7184}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:linear-gradient(rgba(255,244,249,.28),rgba(255,244,249,.38)),url("background.jpg") center center / cover no-repeat fixed;background-color:#fce8f1;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);padding:22px 15px 40px;overflow-x:hidden}
+body{background-color:#fff0f6;background-repeat:no-repeat;background-attachment:fixed;background-position:center;background-size:cover;margin:0;min-height:100vh;background:linear-gradient(145deg,rgba(255,240,246,.30),rgba(255,249,252,.25) 52%,rgba(252,232,241,.32)),url('background.webp') center/cover fixed;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);padding:22px 15px 40px;overflow-x:hidden}
 main{width:100%;max-width:520px;margin:auto;position:relative;z-index:1}
-.decor{display:none}
+.decor{position:fixed;z-index:0;pointer-events:none;opacity:.8;font-size:27px;filter:drop-shadow(0 3px 5px #d68eaa33)}
 .d1{top:7%;left:4%;transform:rotate(-15deg)}.d2{top:18%;right:5%;font-size:30px}.d3{top:48%;left:3%;font-size:23px}.d4{top:68%;right:4%;transform:rotate(12deg)}.d5{bottom:7%;left:8%;font-size:24px}.d6{bottom:16%;right:8%;font-size:25px}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 18px}
 .brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:18px;letter-spacing:.2px}
@@ -21,7 +21,7 @@ main{width:100%;max-width:520px;margin:auto;position:relative;z-index:1}
 .hero-cat{font-size:48px;line-height:1.2}
 h1{font-size:34px;margin:7px 0 8px;color:#9c456c;letter-spacing:-1px}
 .subtitle{margin:0 auto;max-width:340px;color:#936e80;font-size:14px;line-height:1.55}
-.card{background:rgba(255,255,255,.88);border:1px solid #f4d9e5;border-radius:23px;padding:19px;margin:14px 0;box-shadow:0 12px 30px #b75e8420;backdrop-filter:blur(8px)}
+.card{background:#ffffffd9;border:1px solid #f4d9e5;border-radius:23px;padding:19px;margin:14px 0;box-shadow:0 12px 30px #b75e8420;backdrop-filter:blur(8px)}
 .card h2{font-size:16px;margin:0 0 13px;color:#88405f}
 .section-head{display:flex;align-items:center;gap:8px;margin-bottom:13px}
 .section-head .emoji{font-size:21px}
@@ -58,6 +58,16 @@ button:active{transform:scale(.98)}
 .footer{text-align:center;font-size:11px;color:#ad8799;line-height:1.55;padding:12px 18px}
 .hidden-audio{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 @media(min-width:520px){body{padding-top:30px}.hero{padding-top:28px}}
+
+.tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}.tabs button{padding:10px 14px;font-size:12px}.extra-screen[hidden]{display:none!important}
+.hug-scene{height:340px;position:relative;overflow:hidden;border:1px solid #f2ccdc;border-radius:22px;background:radial-gradient(circle at 50% 15%,#fff9 0 8%,transparent 30%),linear-gradient(135deg,#fbd9e7,#f8e9f1 55%,#e8e0f5)}
+.hug-scene:before{content:'✿  ♡  ✿';position:absolute;top:15px;left:0;right:0;text-align:center;color:#d68baa;font-size:22px;letter-spacing:15px}
+.friend-character{position:absolute;top:115px;width:clamp(88px,25vw,120px);height:clamp(88px,25vw,120px);border-radius:50%;display:grid;place-items:center;font-size:66px;touch-action:none;user-select:none;cursor:grab;box-shadow:0 8px 20px #98627a22;transition:left .55s ease,top .55s ease,transform .4s ease}.friend-character:active{cursor:grabbing}.dog-character{left:7%;background:#fff0c9}.ray-character{right:7%;background:#dceafa}.ray-character svg{width:88%;height:75%}.hug-hint{position:absolute;bottom:15px;left:0;right:0;text-align:center;font-size:12px;color:#986b82}.hug-scene.hugging .friend-character{transform:scale(1.08)}
+.float-heart{position:absolute;z-index:4;pointer-events:none;animation:heartRise 1.8s ease-out forwards;font-size:23px}@keyframes heartRise{0%{opacity:0;transform:translateY(12px) scale(.6)}25%{opacity:1}100%{opacity:0;transform:translateY(-125px) scale(1.25)}}
+.secret-panel{text-align:center;padding:20px 8px 5px;animation:fadeUp .6s ease}.secret-panel input{max-width:240px;text-align:center;margin:5px auto 10px}.secret-panel button{display:block;margin:auto}.envelope-panel{text-align:center;padding:18px 5px}.envelope-button{font-size:82px;background:transparent;box-shadow:none;padding:5px;animation:envelopeBob 1.8s ease-in-out infinite}@keyframes envelopeBob{50%{transform:translateY(-8px) rotate(3deg)}}
+.letter{white-space:pre-wrap;text-align:left;background:#fffaf4;border:1px solid #efd7df;border-radius:18px;padding:20px;line-height:1.7;color:#654657;animation:fadeUp .7s ease;margin-top:14px}.letter[hidden]{display:none}@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.scrapbook{min-height:260px;position:relative;perspective:1000px}.scrap-page{display:none;min-height:250px;padding:28px 20px;text-align:center;align-content:center;justify-items:center;background:linear-gradient(135deg,#fffaf0,#fff0f5);border:1px dashed #e6b8ca;border-radius:12px 22px 22px 12px;box-shadow:inset 9px 0 14px #c98ba51c,0 10px 25px #a5687b18;transform-origin:left center}.scrap-page.active{display:grid;animation:pageTurn .45s ease}.scrap-page span{font-size:52px}.scrap-page h2{margin:8px 0;color:#9c456c}.scrap-page p{font-size:13px;color:#98778a}.scrap-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}.scrap-controls span{font-size:12px;color:#9a7184;font-weight:800}@keyframes pageTurn{from{opacity:.2;transform:rotateY(-22deg)}to{opacity:1;transform:rotateY(0)}}
+
 </style>
 </head>
 <body>
@@ -69,6 +79,8 @@ button:active{transform:scale(.98)}
     <button class="lang-switch" id="uiToggle" type="button">🇬🇧 English</button>
   </div>
 
+  <nav class="tabs"><button class="primary" id="tabTranslator" type="button">💬 Çeviri</button><button class="secondary" id="tabSurprise" type="button">🎀 Surprise</button><button class="secondary" id="tabMemories" type="button">📖 Anılar</button></nav>
+  <div id="translatorContent">
   <header class="hero">
     <div class="hero-cat">🐱</div>
     <h1 id="heroTitle">İki dil, tek sohbet.</h1>
@@ -113,6 +125,41 @@ button:active{transform:scale(.98)}
   </section>
 
   <div class="footer" id="footerText">İkiDil • Mikrofon izni gerekir. Çeviri için konuşma metni güvenli bağlantı üzerinden çeviri servisine gönderilir.</div>
+  </div>
+  <section id="surpriseScreen" class="card extra-screen" hidden>
+    <div class="hero" style="padding-top:8px"><div class="hero-cat">🐕 💗 🪽</div><h1 id="surpriseTitle">A little surprise for you, Gim</h1><p class="subtitle" id="surpriseIntro">Drag the two little friends close to each other. 💗</p></div>
+    <div class="hug-scene" id="hugScene">
+      <div class="friend-character dog-character" id="dogCharacter" aria-label="Golden retriever">🐕</div>
+      <div class="friend-character ray-character" id="rayCharacter" aria-label="Manta ray"><svg viewBox="0 0 140 100" aria-hidden="true"><path d="M70 17 C48 5 25 13 4 42 C-2 51 8 61 21 54 L48 43 C53 61 57 77 70 84 C83 77 87 61 92 43 L119 54 C132 61 142 51 136 42 C115 13 92 5 70 17Z" fill="#719bc8"/><path d="M70 80 Q67 93 72 98" fill="none" stroke="#719bc8" stroke-width="4" stroke-linecap="round"/><circle cx="57" cy="40" r="3" fill="#263c5a"/><circle cx="83" cy="40" r="3" fill="#263c5a"/><path d="M64 50 Q70 55 76 50" fill="none" stroke="#263c5a" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+      <div class="hug-hint" id="hugHint">Golden retriever + manta ray = one big hug ♡</div>
+    </div>
+    <div id="secretPanel" class="secret-panel" hidden><h2 id="secretQuestion">Who is the most precious person in my life?</h2><input id="secretCode" placeholder="Enter the code" autocomplete="off" maxlength="12"><button class="primary" id="unlockButton" type="button">Unlock 💗</button><p id="secretFeedback" class="note"></p></div>
+    <div id="envelopePanel" class="envelope-panel" hidden><p id="envelopeFound">You found it! 💌</p><button id="envelopeButton" class="envelope-button" type="button" aria-label="Open the letter">💌</button><p class="note" id="envelopeHint">Tap the envelope to open your letter.</p><article id="surpriseLetter" class="letter" hidden>Hiiii Gimmm! 💗
+
+I hope you like this little surprise I made for you. I really put a lot of effort into it, but seeing you happy made every bit of it worth it.
+
+First of all, I want to thank you for making my life more beautiful since the day you came into it.
+
+You have become such a precious friend, someone I can share my secrets with, and someone I can walk through life alongside. Even in such a short time, you managed to earn my trust.
+
+Even though we talk for hours, you never seem to get bored of me. No matter how much I thank you, it will never be enough.
+
+I hope our friendship lasts forever. And please never forget that I will always be by your side. Through your good days and your bad days, I'll always be there for you.
+
+No matter what happens, I promise to always support you.
+
+I can't put into words how much you mean to me, but I hope I can show you at least a little of it through the things I do.
+
+One day, we'll meet in person, and I promise we'll never lose touch.
+
+I LOVEEEE YOU SOOO MUCHHH!! 💗💕</article></div>
+  </section>
+  <section id="memoriesScreen" class="card extra-screen" hidden>
+    <div class="hero" style="padding-top:8px"><div class="hero-cat">📖 🌷 🎀</div><h1 id="memoriesTitle">Our little memory book</h1><p class="subtitle" id="memoriesIntro">A tiny scrapbook for all the moments worth keeping. 💗</p></div>
+    <div class="scrapbook" id="scrapbook"><div class="scrap-page active"><span>🌷</span><h2>Little moments</h2><p>A place for your first memory.</p></div><div class="scrap-page"><span>🐈</span><h2>Soft days</h2><p>A page waiting for a favourite photo.</p></div><div class="scrap-page"><span>🖍️</span><h2>Little drawings</h2><p>A special place for your art.</p></div><div class="scrap-page"><span>💌</span><h2>To be continued...</h2><p>More memories will find their way here.</p></div></div>
+    <div class="scrap-controls"><button class="secondary" id="prevPage" type="button">← Previous</button><span id="pageCount">1 / 4</span><button class="primary" id="nextPage" type="button">Next →</button></div>
+    <p class="note" id="memoryNote" style="text-align:center">Photo pages are ready. Your photos and drawings can be added later without changing the rest of the app.</p>
+  </section>
 </main>
 
 <script>
@@ -123,20 +170,22 @@ let uiLang = "tr";
 
 const words = {
   tr:{
+    tabTranslator:"💬 Çeviri",tabSurprise:"🎀 Sürpriz",tabMemories:"📖 Anılar",dogLabel:"Golden retriever",rayLabel:"Manta vatozu",surpriseTitle:"Senin için küçük bir sürpriz, Gim",surpriseIntro:"İki küçük arkadaşı birbirine yaklaştır. 💗",hugHint:"Golden retriever + manta vatozu = kocaman bir sarılma ♡",secretQuestion:"Hayatımın en değerli insanı kim?",secretPlaceholder:"Kodu gir",unlock:"Aç 💗",envelopeFound:"Buldun! 💌",envelopeHint:"Mektubu açmak için zarfa dokun.",memoriesTitle:"Küçük anı defterimiz",memoriesIntro:"Saklamaya değer anlar için minicik bir albüm. 💗",previous:"← Önceki",next:"Sonraki →",memoryNote:"Fotoğraf ve çizim sayfaları hazır. Fotoğraflarını daha sonra buraya ekleyebiliriz.",pages:[["Küçük anlar","İlk anımız için bir sayfa."],["Huzurlu günler","En sevdiğimiz fotoğraf için bir sayfa."],["Küçük çizimler","Çizimlerin için özel bir yer."],["Devam edecek...","Yeni anılarımızı bekliyor."]],
     toggle:"🇬🇧 English",heroTitle:"İki dil, tek sohbet.",heroText:"Sen Türkçe konuş, arkadaşın İngilizce konuşsun. Sesiniz birbirinize ulaşsın, çeviriler altyazıda görünsün.",
     roomTitle:"Sohbete katıl",speechLabel:"Konuşma dilin",create:"＋ Oda oluştur",join:"Odaya katıl",codeLabel:"Arkadaşının oda kodu",placeholder:"Oda kodunu buraya yaz",copy:"Kopyala",copied:"Kod kopyalandı!",roomNote:"Bir kişi oda oluşturur ve kodu diğer kişiyle paylaşır.",
     callTitle:"Sesli görüşme",audio:"🎙️ Mikrofonu aç ve bağlan",stop:"Bağlantıyı kapat",audioNote:"Mikrofon izni vermeniz gerekir. Sesiniz orijinal hâliyle karşı tarafa iletilir.",
     captionTitle:"Canlı altyazılar",clear:"Temizle",captionNote:"Konuşan kişi ve çeviri burada ayrı ayrı gösterilir.",captionStart:"Altyazıyı başlat",captionStop:"Altyazıyı durdur",empty:"Sohbet başlayınca altyazılar burada görünecek. 🌸",
     footer:"İkiDil • Mikrofon izni gerekir. Çeviri için konuşma metni güvenli bağlantı üzerinden çeviri servisine gönderilir.",
-    waiting:"Bağlantı bekleniyor...",roomCreating:"Oda oluşturuluyor...",ready:"Oda hazır. Kodu arkadaşınla paylaş.",joining:"Odaya bağlanılıyor...",connected:"Karşı tarafla bağlantı kuruldu.",needCode:"Önce oda kodunu gir.",micOn:"Mikrofon açıldı.",micError:"Mikrofon açılamadı. Siteye mikrofon izni ver.",speechUnsupported:"Bu tarayıcı canlı konuşma tanımayı desteklemiyor. Chrome kullanmayı deneyin.",listening:"Canlı altyazı dinliyor...",speechError:"Konuşma tanıma hatası. Mikrofon ve tarayıcı izinlerini kontrol et.",translationError:"Çeviri yapılamadı. Bağlantıyı kontrol et.",closed:"Bağlantı kapatıldı.",me:"Ben",friend:"Arkadaşın",translation:"Çeviri",original:"Orijinal",peerError:"Bağlantı hatası: "
+    waiting:"Bağlantı bekleniyor...",roomCreating:"Oda oluşturuluyor...",ready:"Oda hazır. Kodu arkadaşınla paylaş.",joining:"Odaya bağlanılıyor...",connected:"Karşı tarafla bağlantı kuruldu.",needCode:"Önce oda kodunu gir.",micOn:"Mikrofon açıldı.",micError:"Mikrofon açılamadı. Siteye mikrofon izni ver.",speechUnsupported:"Bu tarayıcı canlı konuşma tanımayı desteklemiyor. Chrome kullanmayı deneyin.",listening:"Canlı altyazı dinliyor...",speechError:"Konuşma tanıma hatası. Mikrofon ve tarayıcı izinlerini kontrol et.",translationError:"Çeviri yapılamadı. Bağlantıyı kontrol et.",closed:"Bağlantı kapatıldı.",me:"Ben",friend:"Arkadaşın",translation:"Çeviri",original:"Orijinal",peerError:"Bağlantı hatası: ",peerMissing:"PeerJS yüklenemedi. İnternet bağlantını kontrol et.",roomFirst:"Önce oda oluştur veya odaya katıl.",tapToHear:"Sesi duymak için ekrana dokun.",copyManual:"Kodu seçip kopyalayabilirsin.",unlocked:"Küçük sevgi notunu açtın! 💗",wrongCode:"Olmadı, tekrar dene ♡"
   },
   en:{
+    tabTranslator:"💬 Translate",tabSurprise:"🎀 Surprise",tabMemories:"📖 Memories",dogLabel:"Golden retriever",rayLabel:"Manta ray",surpriseTitle:"A little surprise for you, Gim",surpriseIntro:"Drag the two little friends close to each other. 💗",hugHint:"Golden retriever + manta ray = one big hug ♡",secretQuestion:"Who is the most precious person in my life?",secretPlaceholder:"Enter the code",unlock:"Unlock 💗",envelopeFound:"You found it! 💌",envelopeHint:"Tap the envelope to open your letter.",memoriesTitle:"Our little memory book",memoriesIntro:"A tiny scrapbook for all the moments worth keeping. 💗",previous:"← Previous",next:"Next →",memoryNote:"Photo and drawing pages are ready. We can add your photos here later.",pages:[["Little moments","A page for our first memory."],["Soft days","A page for a favourite photo."],["Little drawings","A special place for your art."],["To be continued...","Waiting for more memories."]],
     toggle:"🇹🇷 Türkçe",heroTitle:"Two languages, one conversation.",heroText:"You speak English, your friend speaks Turkish. Hear each other's real voices and follow the translations in captions.",
     roomTitle:"Join the conversation",speechLabel:"Your spoken language",create:"＋ Create a room",join:"Join a room",codeLabel:"Your friend's room code",placeholder:"Enter the room code",copy:"Copy",copied:"Room code copied!",roomNote:"One person creates a room and shares the code with the other person.",
     callTitle:"Voice call",audio:"🎙️ Turn on microphone & connect",stop:"End connection",audioNote:"Microphone permission is required. Your original voice is sent to the other person.",
     captionTitle:"Live captions",clear:"Clear",captionNote:"The speaker and translation are shown separately here.",captionStart:"Start captions",captionStop:"Stop captions",empty:"Captions will appear here when you start talking. 🌸",
     footer:"İkiDil • Microphone permission is required. Speech text is sent to the translation service through a secure connection.",
-    waiting:"Waiting for connection...",roomCreating:"Creating room...",ready:"Room is ready. Share the code with your friend.",joining:"Joining the room...",connected:"Connected to your friend.",needCode:"Enter the room code first.",micOn:"Microphone is on.",micError:"Could not access the microphone. Allow microphone permission for this site.",speechUnsupported:"This browser does not support live speech recognition. Try Chrome.",listening:"Listening for live captions...",speechError:"Speech recognition error. Check your microphone and browser permissions.",translationError:"Translation failed. Check your connection.",closed:"Connection closed.",me:"Me",friend:"Your friend",translation:"Translation",original:"Original",peerError:"Connection error: "
+    waiting:"Waiting for connection...",roomCreating:"Creating room...",ready:"Room is ready. Share the code with your friend.",joining:"Joining the room...",connected:"Connected to your friend.",needCode:"Enter the room code first.",micOn:"Microphone is on.",micError:"Could not access the microphone. Allow microphone permission for this site.",speechUnsupported:"This browser does not support live speech recognition. Try Chrome.",listening:"Listening for live captions...",speechError:"Speech recognition error. Check your microphone and browser permissions.",translationError:"Translation failed. Check your connection.",closed:"Connection closed.",me:"Me",friend:"Your friend",translation:"Translation",original:"Original",peerError:"Connection error: ",peerMissing:"PeerJS could not load. Check your internet connection.",roomFirst:"Create or join a room first.",tapToHear:"Tap the screen to hear audio.",copyManual:"Select the code and copy it.",unlocked:"You unlocked a little love note! 💗",wrongCode:"Not quite. Try again ♡"
   }
 };
 const $ = id => document.getElementById(id);
@@ -151,21 +200,33 @@ function setUiLanguage(lang){
   const ids={heroTitle:"heroTitle",heroText:"heroText",roomTitle:"roomTitle",speechLabel:"speechLabel",codeLabel:"codeLabel",roomNote:"roomNote",callTitle:"callTitle",audioNote:"audioNote",captionTitle:"captionTitle",captionNote:"captionNote",footerText:"footer"};
   Object.keys(ids).forEach(k=>$(ids[k]).textContent=t(k));
   $("uiToggle").textContent=t("toggle");
-  $("createBtn").textContent=t("create");
-  $("joinBtn").textContent=t("join");
-  $("copyBtn").textContent=t("copy");
-  $("audioBtn").textContent=t("audio");
-  $("stopBtn").textContent=t("stop");
-  $("clearBtn").textContent=t("clear");
+  $("tabTranslator").textContent=t("tabTranslator");
+  $("tabSurprise").textContent=t("tabSurprise");
+  $("tabMemories").textContent=t("tabMemories");
+  $("createBtn").textContent=t("create"); $("joinBtn").textContent=t("join");
+  $("copyBtn").textContent=t("copy"); $("audioBtn").textContent=t("audio");
+  $("stopBtn").textContent=t("stop"); $("clearBtn").textContent=t("clear");
   $("captionBtn").textContent=captionsStarted?t("captionStop"):t("captionStart");
   $("roomCode").placeholder=t("placeholder");
+  $("dogCharacter").setAttribute("aria-label",t("dogLabel"));
+  $("rayCharacter").setAttribute("aria-label",t("rayLabel"));
+  $("surpriseTitle").textContent=t("surpriseTitle"); $("surpriseIntro").textContent=t("surpriseIntro");
+  $("hugHint").textContent=t("hugHint"); $("secretQuestion").textContent=t("secretQuestion");
+  $("secretCode").placeholder=t("secretPlaceholder"); $("unlockButton").textContent=t("unlock");
+  $("envelopeFound").textContent=t("envelopeFound"); $("envelopeHint").textContent=t("envelopeHint");
+  $("memoriesTitle").textContent=t("memoriesTitle"); $("memoriesIntro").textContent=t("memoriesIntro");
+  $("prevPage").textContent=t("previous"); $("nextPage").textContent=t("next"); $("memoryNote").textContent=t("memoryNote");
+  const pageTexts=words[uiLang].pages;
+  document.querySelectorAll(".scrap-page").forEach((page,i)=>{page.querySelector("h2").textContent=pageTexts[i][0];page.querySelector("p").textContent=pageTexts[i][1]});
   if($("captions").children.length===0 || $("captions").querySelector(".empty")) $("captions").innerHTML='<div class="empty" id="emptyCaption">'+t("empty")+'</div>';
+
 }
+
 $("uiToggle").addEventListener("click",()=>setUiLanguage(uiLang==="tr"?"en":"tr"));
 
 function randomCode(){return Math.random().toString(36).substring(2,8).toUpperCase()}
 function createRoom(){
-  if(!window.Peer){setStatus("PeerJS yüklenemedi. İnternet bağlantını kontrol et.","bad");return}
+  if(!window.Peer){setStatus(t("peerMissing"),"bad");return}
   if(peer)peer.destroy();
   roomId="ikidil-"+randomCode().toLowerCase();
   $("roomCode").value=roomId;
@@ -177,7 +238,7 @@ let roomId="";
 function joinRoom(){
   roomId=$("roomCode").value.trim();
   if(!roomId){setStatus(t("needCode"),"bad");return}
-  if(!window.Peer){setStatus("PeerJS yüklenemedi. İnternet bağlantını kontrol et.","bad");return}
+  if(!window.Peer){setStatus(t("peerMissing"),"bad");return}
   if(peer)peer.destroy();
   peer=new Peer();
   setupPeer();
@@ -215,7 +276,7 @@ function setupData(conn){
 }
 async function startAudio(){
   try{
-    if(!peer){setStatus(uiLang==="tr"?"Önce oda oluştur veya odaya katıl.":"Create or join a room first.","bad");return}
+    if(!peer){setStatus(t("roomFirst"),"bad");return}
     if(!localStream)localStream=await navigator.mediaDevices.getUserMedia({audio:true});
     setStatus(t("micOn"),"ok");
     if(remoteId)startOutgoingCall();
@@ -230,13 +291,13 @@ function playIncoming(call){
     const audio=document.createElement("audio");
     audio.className="hidden-audio";audio.autoplay=true;audio.playsInline=true;audio.srcObject=remoteStream;
     document.body.appendChild(audio);audioElements.push(audio);
-    audio.play().catch(()=>setStatus(uiLang==="tr"?"Sesi duymak için ekrana dokun.":"Tap the screen to hear audio."));
+    audio.play().catch(()=>setStatus(t("tapToHear")));
   });
 }
 async function copyCode(){
   const code=$("roomCode").value.trim();if(!code)return;
   try{await navigator.clipboard.writeText(code);setStatus(t("copied"),"ok")}
-  catch(e){$("roomCode").select();setStatus(uiLang==="tr"?"Kodu seçip kopyalayabilirsin.":"Select the code and copy it.")}
+  catch(e){$("roomCode").select();setStatus(t("copyManual"))}
 }
 function addCaption(original,translated,isMine){
   const empty=$("captions").querySelector(".empty");if(empty)empty.remove();
@@ -305,6 +366,20 @@ $("stopBtn").addEventListener("click",stopAll);
 $("captionBtn").addEventListener("click",()=>captionsStarted?stopCaptions():startCaptions());
 $("clearBtn").addEventListener("click",()=>{$("captions").innerHTML='<div class="empty">'+t("empty")+'</div>'});
 setUiLanguage("tr");
+
+// Screen navigation
+const screenIds={translator:$('translatorContent'),surprise:$('surpriseScreen'),memories:$('memoriesScreen')};
+function showScreen(name){Object.entries(screenIds).forEach(([key,node])=>node.hidden=key!==name);$('tabTranslator').className=name==='translator'?'primary':'secondary';$('tabSurprise').className=name==='surprise'?'primary':'secondary';$('tabMemories').className=name==='memories'?'primary':'secondary';}
+$('tabTranslator').addEventListener('click',()=>showScreen('translator'));$('tabSurprise').addEventListener('click',()=>showScreen('surprise'));$('tabMemories').addEventListener('click',()=>showScreen('memories'));
+// Drag the golden retriever and manta ray together for a hug
+const hugScene=$('hugScene'),dog=$('dogCharacter'),ray=$('rayCharacter');let activeDrag=null,dragOffset={x:0,y:0},hugDone=false;
+function localCenter(el){const r=el.getBoundingClientRect(),s=hugScene.getBoundingClientRect();return{x:r.left-s.left+r.width/2,y:r.top-s.top+r.height/2}}
+function checkHug(){if(hugDone)return;const a=localCenter(dog),b=localCenter(ray);if(Math.hypot(a.x-b.x,a.y-b.y)<145){hugDone=true;const w=hugScene.clientWidth;dog.style.left=(w/2-dog.offsetWidth-4)+'px';dog.style.right='auto';ray.style.left=(w/2+4)+'px';ray.style.right='auto';dog.style.top='112px';ray.style.top='112px';hugScene.classList.add('hugging');for(let i=0;i<24;i++){const heart=document.createElement('span');heart.className='float-heart';heart.textContent=['💗','💕','💖','♡'][i%4];heart.style.left=(Math.random()*86+7)+'%';heart.style.top=(Math.random()*60+22)+'%';hugScene.appendChild(heart);setTimeout(()=>heart.remove(),1900)}setTimeout(()=>$('secretPanel').hidden=false,950)}}
+[dog,ray].forEach(el=>{el.addEventListener('pointerdown',e=>{activeDrag=el;const r=el.getBoundingClientRect();dragOffset={x:e.clientX-r.left,y:e.clientY-r.top};el.setPointerCapture(e.pointerId)});el.addEventListener('pointermove',e=>{if(activeDrag!==el||hugDone)return;const s=hugScene.getBoundingClientRect();let x=e.clientX-s.left-dragOffset.x,y=e.clientY-s.top-dragOffset.y;x=Math.max(0,Math.min(s.width-el.offsetWidth,x));y=Math.max(55,Math.min(s.height-el.offsetHeight-35,y));el.style.left=x+'px';el.style.right='auto';el.style.top=y+'px';checkHug()});el.addEventListener('pointerup',()=>activeDrag=null);el.addEventListener('pointercancel',()=>activeDrag=null)});
+$('unlockButton').addEventListener('click',()=>{if($('secretCode').value.trim().toLowerCase()==='gim'){$('secretFeedback').textContent=t('unlocked');$('envelopePanel').hidden=false}else $('secretFeedback').textContent=t('wrongCode')});
+$('envelopeButton').addEventListener('click',()=>{$('surpriseLetter').hidden=!$('surpriseLetter').hidden;$('envelopeButton').textContent=$('surpriseLetter').hidden?'💌':'💖'});
+let pageIndex=0;const pages=[...document.querySelectorAll('.scrap-page')];function setPage(n){pageIndex=(n+pages.length)%pages.length;pages.forEach((p,i)=>p.classList.toggle('active',i===pageIndex));$('pageCount').textContent=(pageIndex+1)+' / '+pages.length}$('prevPage').addEventListener('click',()=>setPage(pageIndex-1));$('nextPage').addEventListener('click',()=>setPage(pageIndex+1));
+
 </script>
 </body>
 </html>
