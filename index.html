@@ -163,6 +163,16 @@ I LOVEEEE YOU SOOO MUCHHH!! 💗💕</article></div>
 </main>
 
 <script>
+// Navigation is initialized first so the three main tabs remain usable even if a later feature fails.
+document.addEventListener("click", function(event) {
+  const tab = event.target.closest("#tabTranslator, #tabSurprise, #tabMemories");
+  if (!tab) return;
+  const selected = tab.id === "tabTranslator" ? "translator" : tab.id === "tabSurprise" ? "surprise" : "memories";
+  const screens = { translator: document.getElementById("translatorContent"), surprise: document.getElementById("surpriseScreen"), memories: document.getElementById("memoriesScreen") };
+  Object.entries(screens).forEach(([name, screen]) => { if (screen) screen.hidden = name !== selected; });
+  const tabs = { translator: "tabTranslator", surprise: "tabSurprise", memories: "tabMemories" };
+  Object.entries(tabs).forEach(([name, id]) => { const button = document.getElementById(id); if (button) button.className = name === selected ? "primary" : "secondary"; });
+});
 const WORKER_URL = "https://jolly-band-f54d.gh6wnkg6cs.workers.dev";
 let peer = null, localStream = null, dataConn = null, remoteId = "";
 let recognition = null, audioElements = [], captionsStarted = false;
@@ -196,7 +206,7 @@ function setUiLanguage(lang){
   uiLang=lang;
   document.documentElement.lang=lang;
   const ids={heroTitle:"heroTitle",heroText:"heroText",roomTitle:"roomTitle",speechLabel:"speechLabel",codeLabel:"codeLabel",roomNote:"roomNote",callTitle:"callTitle",audioNote:"audioNote",captionTitle:"captionTitle",captionNote:"captionNote",footerText:"footerText"};
-  Object.keys(ids).forEach(k=>$(ids[k]).textContent=t(k));
+  Object.keys(ids).forEach(k=>{const el=$(ids[k]);if(el)el.textContent=t(k)});
   $("uiToggle").textContent=t("toggle");
   $("createBtn").textContent=t("create");
   $("joinBtn").textContent=t("join");
