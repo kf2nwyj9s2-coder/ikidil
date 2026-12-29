@@ -60,10 +60,12 @@ button:active{transform:scale(.98)}
 @media(min-width:520px){body{padding-top:30px}.hero{padding-top:28px}}
 
 .tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}.tabs button{padding:10px 14px;font-size:12px}.extra-screen[hidden]{display:none!important}
-.hug-scene{height:340px;position:relative;overflow:hidden;border:1px solid #f2ccdc;border-radius:22px;background:radial-gradient(circle at 50% 15%,#fff9 0 8%,transparent 30%),linear-gradient(135deg,#fbd9e7,#f8e9f1 55%,#e8e0f5)}
-.hug-scene:before{content:'✿  ♡  ✿';position:absolute;top:15px;left:0;right:0;text-align:center;color:#d68baa;font-size:22px;letter-spacing:15px}
-.friend-character{position:absolute;top:115px;width:clamp(88px,25vw,120px);height:clamp(88px,25vw,120px);border-radius:50%;display:grid;place-items:center;font-size:66px;touch-action:none;user-select:none;cursor:grab;box-shadow:0 8px 20px #98627a22;transition:left .55s ease,top .55s ease,transform .4s ease}.friend-character:active{cursor:grabbing}.dog-character{left:7%;background:#fff0c9}.ray-character{right:7%;background:#dceafa}.ray-character svg{width:88%;height:75%}.hug-hint{position:absolute;bottom:15px;left:0;right:0;text-align:center;font-size:12px;color:#986b82}.hug-scene.hugging .friend-character{transform:scale(1.08)}
-.float-heart{position:absolute;z-index:4;pointer-events:none;animation:heartRise 1.8s ease-out forwards;font-size:23px}@keyframes heartRise{0%{opacity:0;transform:translateY(12px) scale(.6)}25%{opacity:1}100%{opacity:0;transform:translateY(-125px) scale(1.25)}}
+.hug-scene{height:340px;position:relative;overflow:hidden;border:1px solid #f2ccdc;border-radius:22px;background:radial-gradient(ellipse at 50% 92%,#fff9 0 9%,transparent 48%),radial-gradient(circle at 18% 18%,#fff9 0 2%,transparent 19%),radial-gradient(circle at 85% 24%,#ffe9f4 0 2%,transparent 22%),linear-gradient(145deg,#f6cddd,#fff0f5 48%,#dfe8f5);box-shadow:inset 0 -24px 35px #b57b9b18}
+.hug-scene:before{content:'✿  ♡  ✿';position:absolute;top:15px;left:0;right:0;text-align:center;color:#d68baa;font-size:22px;letter-spacing:15px;text-shadow:0 2px 8px #fff}
+.hug-scene:after{content:'';position:absolute;left:9%;right:9%;bottom:47px;height:32px;border-radius:50%;background:#a66f8c1c;filter:blur(13px);pointer-events:none}
+.friend-character{position:absolute;top:105px;width:clamp(112px,30vw,146px);height:clamp(112px,30vw,146px);display:grid;place-items:center;touch-action:none;user-select:none;cursor:grab;filter:drop-shadow(0 12px 10px #74506b30);transition:left .62s cubic-bezier(.2,.8,.2,1),top .62s cubic-bezier(.2,.8,.2,1),transform .55s cubic-bezier(.2,.8,.2,1);z-index:2}.friend-character:active{cursor:grabbing}.friend-character svg{width:100%;height:100%;overflow:visible}.dog-character{left:4%;}.ray-character{right:4%;}.ray-character svg{width:100%;height:100%}.hug-hint{position:absolute;z-index:1;bottom:15px;left:0;right:0;text-align:center;font-size:12px;color:#986b82;text-shadow:0 1px 4px #fff}
+.hug-scene.hugging .dog-character{transform:translate(15px,3px) rotate(8deg) scale(1.1);z-index:3}.hug-scene.hugging .ray-character{transform:translate(-12px,5px) rotate(-7deg) scale(1.08);z-index:2}
+.float-heart{position:absolute;z-index:5;pointer-events:none;animation:heartRise 2s cubic-bezier(.2,.7,.2,1) forwards;font-size:clamp(19px,5vw,29px);filter:drop-shadow(0 3px 5px #d76d9a66)}@keyframes heartRise{0%{opacity:0;transform:translateY(16px) scale(.45) rotate(-15deg)}18%{opacity:1;transform:translateY(0) scale(1.12) rotate(8deg)}100%{opacity:0;transform:translateY(-150px) scale(1.25) rotate(18deg)}}
 .secret-panel{text-align:center;padding:20px 8px 5px;animation:fadeUp .6s ease}.secret-panel input{max-width:240px;text-align:center;margin:5px auto 10px}.secret-panel button{display:block;margin:auto}.envelope-panel{text-align:center;padding:18px 5px}.envelope-button{font-size:82px;background:transparent;box-shadow:none;padding:5px;animation:envelopeBob 1.8s ease-in-out infinite}@keyframes envelopeBob{50%{transform:translateY(-8px) rotate(3deg)}}
 .letter{white-space:pre-wrap;text-align:left;background:#fffaf4;border:1px solid #efd7df;border-radius:18px;padding:20px;line-height:1.7;color:#654657;animation:fadeUp .7s ease;margin-top:14px}.letter[hidden]{display:none}@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .scrapbook{min-height:260px;position:relative;perspective:1000px}.scrap-page{display:none;min-height:250px;padding:28px 20px;text-align:center;align-content:center;justify-items:center;background:linear-gradient(135deg,#fffaf0,#fff0f5);border:1px dashed #e6b8ca;border-radius:12px 22px 22px 12px;box-shadow:inset 9px 0 14px #c98ba51c,0 10px 25px #a5687b18;transform-origin:left center}.scrap-page.active{display:grid;animation:pageTurn .45s ease}.scrap-page span{font-size:52px}.scrap-page h2{margin:8px 0;color:#9c456c}.scrap-page p{font-size:13px;color:#98778a}.scrap-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}.scrap-controls span{font-size:12px;color:#9a7184;font-weight:800}@keyframes pageTurn{from{opacity:.2;transform:rotateY(-22deg)}to{opacity:1;transform:rotateY(0)}}
@@ -129,8 +131,43 @@ button:active{transform:scale(.98)}
   <section id="surpriseScreen" class="card extra-screen" hidden>
     <div class="hero" style="padding-top:8px"><div class="hero-cat">🐕 💗 🪽</div><h1>A little surprise for you, Gim</h1><p class="subtitle">Drag the two little friends close to each other. 💗</p></div>
     <div class="hug-scene" id="hugScene">
-      <div class="friend-character dog-character" id="dogCharacter" aria-label="Golden retriever">🐕</div>
-      <div class="friend-character ray-character" id="rayCharacter" aria-label="Manta ray"><svg viewBox="0 0 140 100" aria-hidden="true"><path d="M70 17 C48 5 25 13 4 42 C-2 51 8 61 21 54 L48 43 C53 61 57 77 70 84 C83 77 87 61 92 43 L119 54 C132 61 142 51 136 42 C115 13 92 5 70 17Z" fill="#719bc8"/><path d="M70 80 Q67 93 72 98" fill="none" stroke="#719bc8" stroke-width="4" stroke-linecap="round"/><circle cx="57" cy="40" r="3" fill="#263c5a"/><circle cx="83" cy="40" r="3" fill="#263c5a"/><path d="M64 50 Q70 55 76 50" fill="none" stroke="#263c5a" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+      <div class="friend-character dog-character" id="dogCharacter" aria-label="Golden retriever">
+        <svg viewBox="0 0 160 160" role="img" aria-label="Sevimli 3D Golden Retriever">
+          <defs>
+            <radialGradient id="fur" cx="38%" cy="25%" r="78%"><stop stop-color="#fff0c8"/><stop offset=".48" stop-color="#eab36b"/><stop offset="1" stop-color="#b9783d"/></radialGradient>
+            <radialGradient id="face" cx="40%" cy="22%" r="85%"><stop stop-color="#fff5df"/><stop offset=".6" stop-color="#edc58c"/><stop offset="1" stop-color="#c58b51"/></radialGradient>
+            <linearGradient id="ear" x2=".9" y2="1"><stop stop-color="#d99a55"/><stop offset="1" stop-color="#94582f"/></linearGradient>
+            <radialGradient id="nose" cx="35%" cy="25%"><stop stop-color="#6d5148"/><stop offset=".55" stop-color="#302725"/><stop offset="1" stop-color="#171516"/></radialGradient>
+            <filter id="softShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="3"/></filter>
+          </defs>
+          <ellipse cx="81" cy="145" rx="51" ry="8" fill="#815a4d" opacity=".2" filter="url(#softShadow)"/>
+          <path d="M38 99 Q16 111 24 137 Q28 151 53 145 L111 145 Q137 149 140 130 Q143 111 120 99Z" fill="url(#fur)"/>
+          <path d="M48 50 Q15 35 18 83 Q20 113 49 111 Q61 89 57 63Z" fill="url(#ear)"/><path d="M112 49 Q145 34 143 82 Q140 112 112 111 Q99 88 104 62Z" fill="url(#ear)"/>
+          <path d="M35 68 Q34 25 80 20 Q128 22 127 69 Q127 119 82 126 Q37 119 35 68Z" fill="url(#face)"/>
+          <path d="M46 42 Q58 27 75 30 M91 29 Q110 30 119 46" fill="none" stroke="#fff8e8" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+          <ellipse cx="62" cy="73" rx="5.8" ry="7" fill="#49352d"/><ellipse cx="99" cy="73" rx="5.8" ry="7" fill="#49352d"/><circle cx="64" cy="70" r="1.8" fill="white"/><circle cx="101" cy="70" r="1.8" fill="white"/>
+          <ellipse cx="81" cy="91" rx="19" ry="15" fill="#fff0d7"/><ellipse cx="81" cy="84" rx="10" ry="7" fill="url(#nose)"/><path d="M81 91 Q80 100 72 101 M81 91 Q82 100 90 101" fill="none" stroke="#81564b" stroke-width="2" stroke-linecap="round"/>
+          <path d="M70 105 Q81 116 93 104 Q91 120 81 120 Q71 118 70 105Z" fill="#dc7d7d"/><path d="M42 114 Q53 127 64 129 M105 128 Q117 123 123 111" fill="none" stroke="#fff4df" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+          <path d="M34 77 Q28 95 40 105 M126 76 Q132 95 120 105" fill="none" stroke="#f9dfb5" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+        </svg>
+      </div>
+      <div class="friend-character ray-character" id="rayCharacter" aria-label="Manta ray">
+        <svg viewBox="0 0 180 150" role="img" aria-label="Sevimli 3D manta vatozu">
+          <defs>
+            <linearGradient id="rayTop" x1=".15" y1="0" x2=".8" y2="1"><stop stop-color="#c6d9ed"/><stop offset=".35" stop-color="#7899b9"/><stop offset="1" stop-color="#405e80"/></linearGradient>
+            <linearGradient id="rayBelly" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d9e4ef"/></linearGradient>
+            <filter id="rayShadow" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="3"/></filter>
+          </defs>
+          <ellipse cx="91" cy="133" rx="64" ry="7" fill="#526d88" opacity=".2" filter="url(#rayShadow)"/>
+          <path d="M89 35 C60 7 29 18 7 54 C-3 72 12 91 34 80 L61 66 C59 94 65 119 89 130 C113 119 119 94 117 66 L145 80 C167 91 182 72 171 54 C149 18 118 7 89 35Z" fill="url(#rayTop)" stroke="#526f91" stroke-width="2"/>
+          <path d="M89 44 C69 32 49 40 36 58 Q52 72 65 72 Q66 105 89 123 Q112 105 113 72 Q126 72 142 58 C129 40 109 32 89 44Z" fill="url(#rayBelly)"/>
+          <path d="M89 122 Q86 137 91 145" fill="none" stroke="#718eac" stroke-width="4" stroke-linecap="round"/>
+          <g fill="#e7f0f7" opacity=".75"><circle cx="51" cy="44" r="2.4"/><circle cx="65" cy="33" r="2"/><circle cx="112" cy="33" r="2"/><circle cx="127" cy="44" r="2.5"/><circle cx="39" cy="59" r="1.8"/><circle cx="139" cy="59" r="1.8"/></g>
+          <ellipse cx="72" cy="72" rx="4" ry="5.2" fill="#263b50"/><ellipse cx="106" cy="72" rx="4" ry="5.2" fill="#263b50"/><circle cx="73" cy="70" r="1.4" fill="white"/><circle cx="107" cy="70" r="1.4" fill="white"/>
+          <path d="M80 87 Q89 95 98 87" fill="none" stroke="#a76f7b" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="58" cy="86" rx="7" ry="4" fill="#f2a9b8" opacity=".5"/><ellipse cx="120" cy="86" rx="7" ry="4" fill="#f2a9b8" opacity=".5"/>
+          <path d="M28 62 Q42 42 58 42 M120 42 Q137 43 151 62" fill="none" stroke="#e7f2fa" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+        </svg>
+      </div>
       <div class="hug-hint">Golden retriever + manta ray = one big hug ♡</div>
     </div>
     <div id="secretPanel" class="secret-panel" hidden><h2>Who is the most precious person in my life?</h2><input id="secretCode" placeholder="Enter the code" autocomplete="off" maxlength="12"><button class="primary" id="unlockButton" type="button">Unlock 💗</button><p id="secretFeedback" class="note"></p></div>
@@ -163,16 +200,6 @@ I LOVEEEE YOU SOOO MUCHHH!! 💗💕</article></div>
 </main>
 
 <script>
-// Navigation is initialized first so the three main tabs remain usable even if a later feature fails.
-document.addEventListener("click", function(event) {
-  const tab = event.target.closest("#tabTranslator, #tabSurprise, #tabMemories");
-  if (!tab) return;
-  const selected = tab.id === "tabTranslator" ? "translator" : tab.id === "tabSurprise" ? "surprise" : "memories";
-  const screens = { translator: document.getElementById("translatorContent"), surprise: document.getElementById("surpriseScreen"), memories: document.getElementById("memoriesScreen") };
-  Object.entries(screens).forEach(([name, screen]) => { if (screen) screen.hidden = name !== selected; });
-  const tabs = { translator: "tabTranslator", surprise: "tabSurprise", memories: "tabMemories" };
-  Object.entries(tabs).forEach(([name, id]) => { const button = document.getElementById(id); if (button) button.className = name === selected ? "primary" : "secondary"; });
-});
 const WORKER_URL = "https://jolly-band-f54d.gh6wnkg6cs.workers.dev";
 let peer = null, localStream = null, dataConn = null, remoteId = "";
 let recognition = null, audioElements = [], captionsStarted = false;
@@ -205,8 +232,8 @@ function setStatus(message,kind=""){
 function setUiLanguage(lang){
   uiLang=lang;
   document.documentElement.lang=lang;
-  const ids={heroTitle:"heroTitle",heroText:"heroText",roomTitle:"roomTitle",speechLabel:"speechLabel",codeLabel:"codeLabel",roomNote:"roomNote",callTitle:"callTitle",audioNote:"audioNote",captionTitle:"captionTitle",captionNote:"captionNote",footerText:"footerText"};
-  Object.keys(ids).forEach(k=>{const el=$(ids[k]);if(el)el.textContent=t(k)});
+  const ids={heroTitle:"heroTitle",heroText:"heroText",roomTitle:"roomTitle",speechLabel:"speechLabel",codeLabel:"codeLabel",roomNote:"roomNote",callTitle:"callTitle",audioNote:"audioNote",captionTitle:"captionTitle",captionNote:"captionNote",footerText:"footer"};
+  Object.keys(ids).forEach(k=>$(ids[k]).textContent=t(k));
   $("uiToggle").textContent=t("toggle");
   $("createBtn").textContent=t("create");
   $("joinBtn").textContent=t("join");
@@ -370,7 +397,7 @@ $('tabTranslator').addEventListener('click',()=>showScreen('translator'));$('tab
 // Drag the golden retriever and manta ray together for a hug
 const hugScene=$('hugScene'),dog=$('dogCharacter'),ray=$('rayCharacter');let activeDrag=null,dragOffset={x:0,y:0},hugDone=false;
 function localCenter(el){const r=el.getBoundingClientRect(),s=hugScene.getBoundingClientRect();return{x:r.left-s.left+r.width/2,y:r.top-s.top+r.height/2}}
-function checkHug(){if(hugDone)return;const a=localCenter(dog),b=localCenter(ray);if(Math.hypot(a.x-b.x,a.y-b.y)<145){hugDone=true;const w=hugScene.clientWidth;dog.style.left=(w/2-dog.offsetWidth-4)+'px';dog.style.right='auto';ray.style.left=(w/2+4)+'px';ray.style.right='auto';dog.style.top='112px';ray.style.top='112px';hugScene.classList.add('hugging');for(let i=0;i<24;i++){const heart=document.createElement('span');heart.className='float-heart';heart.textContent=['💗','💕','💖','♡'][i%4];heart.style.left=(Math.random()*86+7)+'%';heart.style.top=(Math.random()*60+22)+'%';hugScene.appendChild(heart);setTimeout(()=>heart.remove(),1900)}setTimeout(()=>$('secretPanel').hidden=false,950)}}
+function checkHug(){if(hugDone)return;const a=localCenter(dog),b=localCenter(ray);if(Math.hypot(a.x-b.x,a.y-b.y)<145){hugDone=true;const w=hugScene.clientWidth;dog.style.left=(w/2-dog.offsetWidth-4)+'px';dog.style.right='auto';ray.style.left=(w/2+4)+'px';ray.style.right='auto';dog.style.top='112px';ray.style.top='112px';hugScene.classList.add('hugging');hugScene.animate([{filter:'brightness(1)'},{filter:'brightness(1.08)'},{filter:'brightness(1)'}],{duration:850,easing:'ease-out'});for(let i=0;i<32;i++){const heart=document.createElement('span');heart.className='float-heart';heart.textContent=['💗','💕','💖','♡'][i%4];heart.style.left=(Math.random()*82+9)+'%';heart.style.top=(Math.random()*48+24)+'%';heart.style.animationDelay=(Math.random()*.32)+'s';hugScene.appendChild(heart);setTimeout(()=>heart.remove(),1900)}setTimeout(()=>$('secretPanel').hidden=false,950)}}
 [dog,ray].forEach(el=>{el.addEventListener('pointerdown',e=>{activeDrag=el;const r=el.getBoundingClientRect();dragOffset={x:e.clientX-r.left,y:e.clientY-r.top};el.setPointerCapture(e.pointerId)});el.addEventListener('pointermove',e=>{if(activeDrag!==el||hugDone)return;const s=hugScene.getBoundingClientRect();let x=e.clientX-s.left-dragOffset.x,y=e.clientY-s.top-dragOffset.y;x=Math.max(0,Math.min(s.width-el.offsetWidth,x));y=Math.max(55,Math.min(s.height-el.offsetHeight-35,y));el.style.left=x+'px';el.style.right='auto';el.style.top=y+'px';checkHug()});el.addEventListener('pointerup',()=>activeDrag=null);el.addEventListener('pointercancel',()=>activeDrag=null)});
 $('unlockButton').addEventListener('click',()=>{if($('secretCode').value.trim().toLowerCase()==='gim'){$('secretFeedback').textContent='You unlocked a little love note! 💗';$('envelopePanel').hidden=false}else $('secretFeedback').textContent='Not quite. Try again ♡'});
 $('envelopeButton').addEventListener('click',()=>{$('surpriseLetter').hidden=!$('surpriseLetter').hidden;$('envelopeButton').textContent=$('surpriseLetter').hidden?'💌':'💖'});
