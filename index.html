@@ -1,371 +1,45 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#fff0f6">
-<title>İkiDil</title>
-<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fff0f5">
+<title>İkiDil ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--pink:#f7a9c4;--deep:#9d426b;--ink:#58384a;--soft:#fff8fb;--line:#f4d8e4;--muted:#9b7184}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:linear-gradient(145deg,rgba(255,240,246,.82),rgba(255,249,252,.78) 52%,rgba(252,232,241,.82)),url('background.webp') center/cover fixed;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);padding:22px 15px 40px;overflow-x:hidden}
-main{width:100%;max-width:520px;margin:auto;position:relative;z-index:1}
-.decor{position:fixed;z-index:0;pointer-events:none;opacity:.8;font-size:27px;filter:drop-shadow(0 3px 5px #d68eaa33)}
-.d1{top:7%;left:4%;transform:rotate(-15deg)}.d2{top:18%;right:5%;font-size:30px}.d3{top:48%;left:3%;font-size:23px}.d4{top:68%;right:4%;transform:rotate(12deg)}.d5{bottom:7%;left:8%;font-size:24px}.d6{bottom:16%;right:8%;font-size:25px}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 18px}
-.brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:18px;letter-spacing:.2px}
-.brand-mark{width:38px;height:38px;border-radius:14px;background:#f7c5d8;display:grid;place-items:center;font-size:21px;box-shadow:0 5px 14px #d98eaa35}
-.lang-switch{border:1px solid var(--line);background:#fff;padding:9px 12px;border-radius:999px;color:var(--deep);font-weight:800;font-size:12px}
-.hero{text-align:center;padding:22px 15px 18px}
-.hero-cat{font-size:48px;line-height:1.2}
-h1{font-size:34px;margin:7px 0 8px;color:#9c456c;letter-spacing:-1px}
-.subtitle{margin:0 auto;max-width:340px;color:#936e80;font-size:14px;line-height:1.55}
-.card{background:#ffffffd9;border:1px solid #f4d9e5;border-radius:23px;padding:19px;margin:14px 0;box-shadow:0 12px 30px #b75e8420;backdrop-filter:blur(8px)}
-.card h2{font-size:16px;margin:0 0 13px;color:#88405f}
-.section-head{display:flex;align-items:center;gap:8px;margin-bottom:13px}
-.section-head .emoji{font-size:21px}
-.section-head h2{margin:0}
-label{display:block;text-align:left;font-size:12px;color:#986b80;font-weight:800;margin:12px 0 6px}
-select,input{width:100%;border:1px solid #efd0de;background:#fffafd;color:#68475a;border-radius:13px;padding:13px 14px;font-size:15px;outline:none}
-select:focus,input:focus{border-color:#e79ab8;box-shadow:0 0 0 3px #f8dce8}
-button{border:0;border-radius:14px;padding:13px 15px;font-size:14px;font-weight:800;cursor:pointer;transition:transform .12s,filter .12s}
-button:active{transform:scale(.98)}
-.primary{background:linear-gradient(135deg,#ef9fbd,#e77fa8);color:#fff;box-shadow:0 7px 16px #d9799d3b}
-.secondary{background:#fff0f6;color:#984e70;border:1px solid #f2cddd}
-.soft{background:#fff;color:#8d6075;border:1px solid #efd5e1}
-.danger{background:#fff0f1;color:#a84f61;border:1px solid #f3cbd1}
-.button-row{display:flex;gap:9px;flex-wrap:wrap}
-.button-row button{flex:1;min-width:125px}
-.full{width:100%;margin-top:10px}
-.note{font-size:12px;line-height:1.5;color:#a17c8e;margin:10px 2px 0}
-.status{display:flex;align-items:center;gap:9px;background:#fff5f9;border:1px solid #f3dce6;border-radius:13px;padding:11px 12px;font-size:12px;color:#8e6177;margin-top:13px;text-align:left}
-.dot{width:9px;height:9px;border-radius:50%;background:#e9a2bd;flex:none}
-.status.ok .dot{background:#64b58b}.status.bad .dot{background:#d97777}
-.codebox{display:flex;gap:8px;margin-top:10px}
-.codebox input{flex:1;min-width:0;font-weight:800;letter-spacing:1px}
-.codebox button{white-space:nowrap}
-.caption-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.caption-top button{padding:8px 10px;font-size:11px}
-#captions{min-height:125px;max-height:340px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:2px}
-.empty{text-align:center;color:#b18b9c;font-size:13px;padding:28px 8px}
-.caption{background:#fff7fa;border:1px solid #f2dce6;border-radius:15px;padding:11px 12px;text-align:left}
-.caption.mine{border-left:4px solid #e69ab7}
-.caption.theirs{border-left:4px solid #b7a1d9}
-.caption .who{font-size:11px;font-weight:900;color:#9d5b78;margin-bottom:5px}
-.caption .original{font-size:12px;color:#a98b99;margin-bottom:5px;line-height:1.45}
-.caption .translated{font-size:15px;color:#59394b;line-height:1.45;overflow-wrap:anywhere}
-.footer{text-align:center;font-size:11px;color:#ad8799;line-height:1.55;padding:12px 18px}
-.hidden-audio{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-@media(min-width:520px){body{padding-top:30px}.hero{padding-top:28px}}
-
-.tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}.tabs button{padding:10px 14px;font-size:12px}.extra-screen[hidden]{display:none!important}
-.hug-scene{height:340px;position:relative;overflow:hidden;border:1px solid #f2ccdc;border-radius:22px;background:radial-gradient(circle at 50% 15%,#fff9 0 8%,transparent 30%),linear-gradient(135deg,#fbd9e7,#f8e9f1 55%,#e8e0f5)}
-.hug-scene:before{content:'✿  ♡  ✿';position:absolute;top:15px;left:0;right:0;text-align:center;color:#d68baa;font-size:22px;letter-spacing:15px}
-.friend-character{position:absolute;top:115px;width:clamp(88px,25vw,120px);height:clamp(88px,25vw,120px);border-radius:50%;display:grid;place-items:center;font-size:66px;touch-action:none;user-select:none;cursor:grab;box-shadow:0 8px 20px #98627a22;transition:left .55s ease,top .55s ease,transform .4s ease}.friend-character:active{cursor:grabbing}.dog-character{left:7%;background:#fff0c9}.ray-character{right:7%;background:#dceafa}.ray-character svg{width:88%;height:75%}.hug-hint{position:absolute;bottom:15px;left:0;right:0;text-align:center;font-size:12px;color:#986b82}.hug-scene.hugging .friend-character{transform:scale(1.08)}
-.float-heart{position:absolute;z-index:4;pointer-events:none;animation:heartRise 1.8s ease-out forwards;font-size:23px}@keyframes heartRise{0%{opacity:0;transform:translateY(12px) scale(.6)}25%{opacity:1}100%{opacity:0;transform:translateY(-125px) scale(1.25)}}
-.secret-panel{text-align:center;padding:20px 8px 5px;animation:fadeUp .6s ease}.secret-panel input{max-width:240px;text-align:center;margin:5px auto 10px}.secret-panel button{display:block;margin:auto}.envelope-panel{text-align:center;padding:18px 5px}.envelope-button{font-size:82px;background:transparent;box-shadow:none;padding:5px;animation:envelopeBob 1.8s ease-in-out infinite}@keyframes envelopeBob{50%{transform:translateY(-8px) rotate(3deg)}}
-.letter{white-space:pre-wrap;text-align:left;background:#fffaf4;border:1px solid #efd7df;border-radius:18px;padding:20px;line-height:1.7;color:#654657;animation:fadeUp .7s ease;margin-top:14px}.letter[hidden]{display:none}@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.scrapbook{min-height:260px;position:relative;perspective:1000px}.scrap-page{display:none;min-height:250px;padding:28px 20px;text-align:center;align-content:center;justify-items:center;background:linear-gradient(135deg,#fffaf0,#fff0f5);border:1px dashed #e6b8ca;border-radius:12px 22px 22px 12px;box-shadow:inset 9px 0 14px #c98ba51c,0 10px 25px #a5687b18;transform-origin:left center}.scrap-page.active{display:grid;animation:pageTurn .45s ease}.scrap-page span{font-size:52px}.scrap-page h2{margin:8px 0;color:#9c456c}.scrap-page p{font-size:13px;color:#98778a}.scrap-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}.scrap-controls span{font-size:12px;color:#9a7184;font-weight:800}@keyframes pageTurn{from{opacity:.2;transform:rotateY(-22deg)}to{opacity:1;transform:rotateY(0)}}
-
-</style>
-</head>
-<body>
-<div class="decor d1">🌸</div><div class="decor d2">🎀</div><div class="decor d3">🐾</div>
-<div class="decor d4">🌼</div><div class="decor d5">🐈</div><div class="decor d6">🧡</div>
-<main>
-  <div class="topbar">
-    <div class="brand"><span class="brand-mark">💬</span><span>İkiDil</span></div>
-    <button class="lang-switch" id="uiToggle" type="button">🇬🇧 English</button>
-  </div>
-
-  <nav class="tabs"><button class="primary" id="tabTranslator" type="button">💬 Çeviri</button><button class="secondary" id="tabSurprise" type="button">🎀 Surprise</button><button class="secondary" id="tabMemories" type="button">📖 Anılar</button></nav>
-  <div id="translatorContent">
-  <header class="hero">
-    <div class="hero-cat">🐱</div>
-    <h1 id="heroTitle">İki dil, tek sohbet.</h1>
-    <p class="subtitle" id="heroText">Sen Türkçe konuş, arkadaşın İngilizce konuşsun. Sesiniz birbirinize ulaşsın, çeviriler altyazıda görünsün.</p>
-  </header>
-
-  <section class="card">
-    <div class="section-head"><span class="emoji">🌷</span><h2 id="roomTitle">Sohbete katıl</h2></div>
-    <label id="speechLabel" for="speechLang">Konuşma dilin</label>
-    <select id="speechLang">
-      <option value="tr">🇹🇷 Türkçe konuşuyorum</option>
-      <option value="en">🇬🇧 I speak English</option>
-    </select>
-    <div class="button-row" style="margin-top:13px">
-      <button class="primary" id="createBtn" type="button">＋ Oda oluştur</button>
-      <button class="secondary" id="joinBtn" type="button">Odaya katıl</button>
-    </div>
-    <label id="codeLabel" for="roomCode">Arkadaşının oda kodu</label>
-    <div class="codebox">
-      <input id="roomCode" placeholder="Oda kodunu buraya yaz" autocomplete="off">
-      <button class="soft" id="copyBtn" type="button">Kopyala</button>
-    </div>
-    <p class="note" id="roomNote">Bir kişi oda oluşturur ve kodu diğer kişiyle paylaşır.</p>
-    <div class="status" id="statusBox"><span class="dot"></span><span id="status">Bağlantı bekleniyor...</span></div>
-  </section>
-
-  <section class="card">
-    <div class="section-head"><span class="emoji">🎧</span><h2 id="callTitle">Sesli görüşme</h2></div>
-    <button class="primary full" id="audioBtn" type="button">🎙️ Mikrofonu aç ve bağlan</button>
-    <button class="danger full" id="stopBtn" type="button">Bağlantıyı kapat</button>
-    <p class="note" id="audioNote">Mikrofon izni vermeniz gerekir. Sesiniz orijinal hâliyle karşı tarafa iletilir.</p>
-  </section>
-
-  <section class="card">
-    <div class="caption-top">
-      <div class="section-head" style="margin:0"><span class="emoji">💗</span><h2 id="captionTitle">Canlı altyazılar</h2></div>
-      <button class="soft" id="clearBtn" type="button">Temizle</button>
-    </div>
-    <p class="note" id="captionNote">Konuşan kişi ve çeviri burada ayrı ayrı gösterilir.</p>
-    <div id="captions" style="margin-top:13px"><div class="empty" id="emptyCaption">Sohbet başlayınca altyazılar burada görünecek. 🌸</div></div>
-    <button class="secondary full" id="captionBtn" type="button">Altyazıyı başlat</button>
-  </section>
-
-  <div class="footer" id="footerText">İkiDil • Mikrofon izni gerekir. Çeviri için konuşma metni güvenli bağlantı üzerinden çeviri servisine gönderilir.</div>
-  </div>
-  <section id="surpriseScreen" class="card extra-screen" hidden>
-    <div class="hero" style="padding-top:8px"><div class="hero-cat">🐕 💗 🪽</div><h1>A little surprise for you, Gim</h1><p class="subtitle">Drag the two little friends close to each other. 💗</p></div>
-    <div class="hug-scene" id="hugScene">
-      <div class="friend-character dog-character" id="dogCharacter" aria-label="Golden retriever">🐕</div>
-      <div class="friend-character ray-character" id="rayCharacter" aria-label="Manta ray"><svg viewBox="0 0 140 100" aria-hidden="true"><path d="M70 17 C48 5 25 13 4 42 C-2 51 8 61 21 54 L48 43 C53 61 57 77 70 84 C83 77 87 61 92 43 L119 54 C132 61 142 51 136 42 C115 13 92 5 70 17Z" fill="#719bc8"/><path d="M70 80 Q67 93 72 98" fill="none" stroke="#719bc8" stroke-width="4" stroke-linecap="round"/><circle cx="57" cy="40" r="3" fill="#263c5a"/><circle cx="83" cy="40" r="3" fill="#263c5a"/><path d="M64 50 Q70 55 76 50" fill="none" stroke="#263c5a" stroke-width="2.5" stroke-linecap="round"/></svg></div>
-      <div class="hug-hint">Golden retriever + manta ray = one big hug ♡</div>
-    </div>
-    <div id="secretPanel" class="secret-panel" hidden><h2>Who is the most precious person in my life?</h2><input id="secretCode" placeholder="Enter the code" autocomplete="off" maxlength="12"><button class="primary" id="unlockButton" type="button">Unlock 💗</button><p id="secretFeedback" class="note"></p></div>
-    <div id="envelopePanel" class="envelope-panel" hidden><p>You found it! 💌</p><button id="envelopeButton" class="envelope-button" type="button" aria-label="Open the letter">💌</button><p class="note">Tap the envelope to open your letter.</p><article id="surpriseLetter" class="letter" hidden>Hiiii Gimmm! 💗
-
-I hope you like this little surprise I made for you. I really put a lot of effort into it, but seeing you happy made every bit of it worth it.
-
-First of all, I want to thank you for making my life more beautiful since the day you came into it.
-
-You have become such a precious friend, someone I can share my secrets with, and someone I can walk through life alongside. Even in such a short time, you managed to earn my trust.
-
-Even though we talk for hours, you never seem to get bored of me. No matter how much I thank you, it will never be enough.
-
-I hope our friendship lasts forever. And please never forget that I will always be by your side. Through your good days and your bad days, I'll always be there for you.
-
-No matter what happens, I promise to always support you.
-
-I can't put into words how much you mean to me, but I hope I can show you at least a little of it through the things I do.
-
-One day, we'll meet in person, and I promise we'll never lose touch.
-
-I LOVEEEE YOU SOOO MUCHHH!! 💗💕</article></div>
-  </section>
-  <section id="memoriesScreen" class="card extra-screen" hidden>
-    <div class="hero" style="padding-top:8px"><div class="hero-cat">📖 🌷 🎀</div><h1>Our little memory book</h1><p class="subtitle">A tiny scrapbook for all the moments worth keeping. 💗</p></div>
-    <div class="scrapbook" id="scrapbook"><div class="scrap-page active"><span>🌷</span><h2>Little moments</h2><p>A place for your first memory.</p></div><div class="scrap-page"><span>🐈</span><h2>Soft days</h2><p>A page waiting for a favourite photo.</p></div><div class="scrap-page"><span>🖍️</span><h2>Little drawings</h2><p>A special place for your art.</p></div><div class="scrap-page"><span>💌</span><h2>To be continued...</h2><p>More memories will find their way here.</p></div></div>
-    <div class="scrap-controls"><button class="secondary" id="prevPage" type="button">← Previous</button><span id="pageCount">1 / 4</span><button class="primary" id="nextPage" type="button">Next →</button></div>
-    <p class="note" style="text-align:center">Photo pages are ready. Your photos and drawings can be added later without changing the rest of the app.</p>
-  </section>
-</main>
-
-<script>
-const WORKER_URL = "https://jolly-band-f54d.gh6wnkg6cs.workers.dev";
-let peer = null, localStream = null, dataConn = null, remoteId = "";
-let recognition = null, audioElements = [], captionsStarted = false;
-let uiLang = "tr";
-
-const words = {
-  tr:{
-    toggle:"🇬🇧 English",heroTitle:"İki dil, tek sohbet.",heroText:"Sen Türkçe konuş, arkadaşın İngilizce konuşsun. Sesiniz birbirinize ulaşsın, çeviriler altyazıda görünsün.",
-    roomTitle:"Sohbete katıl",speechLabel:"Konuşma dilin",create:"＋ Oda oluştur",join:"Odaya katıl",codeLabel:"Arkadaşının oda kodu",placeholder:"Oda kodunu buraya yaz",copy:"Kopyala",copied:"Kod kopyalandı!",roomNote:"Bir kişi oda oluşturur ve kodu diğer kişiyle paylaşır.",
-    callTitle:"Sesli görüşme",audio:"🎙️ Mikrofonu aç ve bağlan",stop:"Bağlantıyı kapat",audioNote:"Mikrofon izni vermeniz gerekir. Sesiniz orijinal hâliyle karşı tarafa iletilir.",
-    captionTitle:"Canlı altyazılar",clear:"Temizle",captionNote:"Konuşan kişi ve çeviri burada ayrı ayrı gösterilir.",captionStart:"Altyazıyı başlat",captionStop:"Altyazıyı durdur",empty:"Sohbet başlayınca altyazılar burada görünecek. 🌸",
-    footer:"İkiDil • Mikrofon izni gerekir. Çeviri için konuşma metni güvenli bağlantı üzerinden çeviri servisine gönderilir.",
-    waiting:"Bağlantı bekleniyor...",roomCreating:"Oda oluşturuluyor...",ready:"Oda hazır. Kodu arkadaşınla paylaş.",joining:"Odaya bağlanılıyor...",connected:"Karşı tarafla bağlantı kuruldu.",needCode:"Önce oda kodunu gir.",micOn:"Mikrofon açıldı.",micError:"Mikrofon açılamadı. Siteye mikrofon izni ver.",speechUnsupported:"Bu tarayıcı canlı konuşma tanımayı desteklemiyor. Chrome kullanmayı deneyin.",listening:"Canlı altyazı dinliyor...",speechError:"Konuşma tanıma hatası. Mikrofon ve tarayıcı izinlerini kontrol et.",translationError:"Çeviri yapılamadı. Bağlantıyı kontrol et.",closed:"Bağlantı kapatıldı.",me:"Ben",friend:"Arkadaşın",translation:"Çeviri",original:"Orijinal",peerError:"Bağlantı hatası: "
-  },
-  en:{
-    toggle:"🇹🇷 Türkçe",heroTitle:"Two languages, one conversation.",heroText:"You speak English, your friend speaks Turkish. Hear each other's real voices and follow the translations in captions.",
-    roomTitle:"Join the conversation",speechLabel:"Your spoken language",create:"＋ Create a room",join:"Join a room",codeLabel:"Your friend's room code",placeholder:"Enter the room code",copy:"Copy",copied:"Room code copied!",roomNote:"One person creates a room and shares the code with the other person.",
-    callTitle:"Voice call",audio:"🎙️ Turn on microphone & connect",stop:"End connection",audioNote:"Microphone permission is required. Your original voice is sent to the other person.",
-    captionTitle:"Live captions",clear:"Clear",captionNote:"The speaker and translation are shown separately here.",captionStart:"Start captions",captionStop:"Stop captions",empty:"Captions will appear here when you start talking. 🌸",
-    footer:"İkiDil • Microphone permission is required. Speech text is sent to the translation service through a secure connection.",
-    waiting:"Waiting for connection...",roomCreating:"Creating room...",ready:"Room is ready. Share the code with your friend.",joining:"Joining the room...",connected:"Connected to your friend.",needCode:"Enter the room code first.",micOn:"Microphone is on.",micError:"Could not access the microphone. Allow microphone permission for this site.",speechUnsupported:"This browser does not support live speech recognition. Try Chrome.",listening:"Listening for live captions...",speechError:"Speech recognition error. Check your microphone and browser permissions.",translationError:"Translation failed. Check your connection.",closed:"Connection closed.",me:"Me",friend:"Your friend",translation:"Translation",original:"Original",peerError:"Connection error: "
-  }
-};
-const $ = id => document.getElementById(id);
-function t(key){return words[uiLang][key] || key}
-function setStatus(message,kind=""){
-  $("status").textContent=message;
-  $("statusBox").className="status "+kind;
-}
-function setUiLanguage(lang){
-  uiLang=lang;
-  document.documentElement.lang=lang;
-  const ids={heroTitle:"heroTitle",heroText:"heroText",roomTitle:"roomTitle",speechLabel:"speechLabel",codeLabel:"codeLabel",roomNote:"roomNote",callTitle:"callTitle",audioNote:"audioNote",captionTitle:"captionTitle",captionNote:"captionNote",footer:"footerText"};
-  Object.keys(ids).forEach(k=>$(ids[k]).textContent=t(k));
-  $("uiToggle").textContent=t("toggle");
-  $("createBtn").textContent=t("create");
-  $("joinBtn").textContent=t("join");
-  $("copyBtn").textContent=t("copy");
-  $("audioBtn").textContent=t("audio");
-  $("stopBtn").textContent=t("stop");
-  $("clearBtn").textContent=t("clear");
-  $("captionBtn").textContent=captionsStarted?t("captionStop"):t("captionStart");
-  $("roomCode").placeholder=t("placeholder");
-  if($("captions").children.length===0 || $("captions").querySelector(".empty")) $("captions").innerHTML='<div class="empty" id="emptyCaption">'+t("empty")+'</div>';
-}
-$("uiToggle").addEventListener("click",()=>setUiLanguage(uiLang==="tr"?"en":"tr"));
-
-function randomCode(){return Math.random().toString(36).substring(2,8).toUpperCase()}
-function createRoom(){
-  if(!window.Peer){setStatus("PeerJS yüklenemedi. İnternet bağlantını kontrol et.","bad");return}
-  if(peer)peer.destroy();
-  roomId="ikidil-"+randomCode().toLowerCase();
-  $("roomCode").value=roomId;
-  peer=new Peer(roomId);
-  setupPeer();
-  setStatus(t("roomCreating"));
-}
-let roomId="";
-function joinRoom(){
-  roomId=$("roomCode").value.trim();
-  if(!roomId){setStatus(t("needCode"),"bad");return}
-  if(!window.Peer){setStatus("PeerJS yüklenemedi. İnternet bağlantını kontrol et.","bad");return}
-  if(peer)peer.destroy();
-  peer=new Peer();
-  setupPeer();
-  setStatus(t("joining"));
-}
-function setupPeer(){
-  peer.on("open",id=>{
-    if(id!==roomId){remoteId=roomId;dataConn=peer.connect(remoteId);setupData(dataConn)}
-    else setStatus(t("ready"),"ok");
-  });
-  peer.on("connection",conn=>{
-    remoteId=conn.peer;dataConn=conn;setupData(conn);
-    if(localStream)startOutgoingCall();
-  });
-  peer.on("call",call=>{
-    remoteId=call.peer;
-    if(!localStream){
-      navigator.mediaDevices.getUserMedia({audio:true}).then(s=>{
-        localStream=s;call.answer(localStream);playIncoming(call);setStatus(t("connected"),"ok");
-      }).catch(()=>setStatus(t("micError"),"bad"));
-    }else{call.answer(localStream);playIncoming(call)}
-  });
-  peer.on("error",e=>setStatus(t("peerError")+e.type,"bad"));
-}
-function setupData(conn){
-  conn.on("open",()=>{
-    remoteId=conn.peer;
-    setStatus(t("connected"),"ok");
-    if(localStream)startOutgoingCall();
-  });
-  conn.on("data",data=>{
-    if(data && data.type==="caption")addCaption(data.original,data.translated,false);
-  });
-  conn.on("error",()=>setStatus(t("peerError")+"data","bad"));
-}
-async function startAudio(){
-  try{
-    if(!peer){setStatus(uiLang==="tr"?"Önce oda oluştur veya odaya katıl.":"Create or join a room first.","bad");return}
-    if(!localStream)localStream=await navigator.mediaDevices.getUserMedia({audio:true});
-    setStatus(t("micOn"),"ok");
-    if(remoteId)startOutgoingCall();
-  }catch(e){setStatus(t("micError"),"bad")}
-}
-function startOutgoingCall(){
-  if(!peer||!remoteId||!localStream)return;
-  try{const call=peer.call(remoteId,localStream);if(call)playIncoming(call)}catch(e){setStatus(t("peerError")+"audio","bad")}
-}
-function playIncoming(call){
-  call.on("stream",remoteStream=>{
-    const audio=document.createElement("audio");
-    audio.className="hidden-audio";audio.autoplay=true;audio.playsInline=true;audio.srcObject=remoteStream;
-    document.body.appendChild(audio);audioElements.push(audio);
-    audio.play().catch(()=>setStatus(uiLang==="tr"?"Sesi duymak için ekrana dokun.":"Tap the screen to hear audio."));
-  });
-}
-async function copyCode(){
-  const code=$("roomCode").value.trim();if(!code)return;
-  try{await navigator.clipboard.writeText(code);setStatus(t("copied"),"ok")}
-  catch(e){$("roomCode").select();setStatus(uiLang==="tr"?"Kodu seçip kopyalayabilirsin.":"Select the code and copy it.")}
-}
-function addCaption(original,translated,isMine){
-  const empty=$("captions").querySelector(".empty");if(empty)empty.remove();
-  const card=document.createElement("div");card.className="caption "+(isMine?"mine":"theirs");
-  const who=document.createElement("div");who.className="who";who.textContent=isMine?t("me"):t("friend");
-  const orig=document.createElement("div");orig.className="original";orig.textContent=t("original")+": "+original;
-  const trans=document.createElement("div");trans.className="translated";trans.textContent=t("translation")+": "+translated;
-  card.append(who,orig,trans);$("captions").appendChild(card);$("captions").scrollTop=$("captions").scrollHeight;
-}
-async function translateText(text,from,to){
-  const source=from==="tr"?"TR":"EN",target=to==="tr"?"TR":"EN";
-  const response=await fetch(WORKER_URL,{
-    method:"POST",headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({text,source_lang:source,target_lang:target})
-  });
-  if(!response.ok)throw new Error("DeepL "+response.status);
-  const result=await response.json();
-  const translated=result.translations&&result.translations[0]&&result.translations[0].text;
-  if(!translated)throw new Error("Empty translation");
-  return translated;
-}
-function startCaptions(){
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){setStatus(t("speechUnsupported"),"bad");return}
-  if(recognition){recognition.onend=null;recognition.stop()}
-  recognition=new SR();
-  recognition.lang=$("speechLang").value==="tr"?"tr-TR":"en-US";
-  recognition.continuous=true;recognition.interimResults=false;
-  recognition.onresult=async event=>{
-    const result=event.results[event.results.length-1];
-    if(!result.isFinal)return;
-    const original=result[0].transcript.trim();if(!original)return;
-    const from=$("speechLang").value,to=from==="tr"?"en":"tr";
-    try{
-      const translated=await translateText(original,from,to);
-      addCaption(original,translated,true);
-      if(dataConn&&dataConn.open)dataConn.send({type:"caption",original,translated});
-    }catch(e){setStatus(t("translationError"),"bad");addCaption(original,original,true)}
-  };
-  recognition.onerror=()=>setStatus(t("speechError"),"bad");
-  recognition.onend=()=>{
-    if(recognition&&captionsStarted){try{recognition.start()}catch(e){}}
-  };
-  captionsStarted=true;$("captionBtn").textContent=t("captionStop");
-  try{recognition.start();setStatus(t("listening"),"ok")}
-  catch(e){captionsStarted=false;$("captionBtn").textContent=t("captionStart");setStatus(t("speechError"),"bad")}
-}
-function stopCaptions(){
-  captionsStarted=false;
-  if(recognition){recognition.onend=null;recognition.stop();recognition=null}
-  $("captionBtn").textContent=t("captionStart");
-}
-function stopAll(){
-  stopCaptions();
-  if(localStream){localStream.getTracks().forEach(track=>track.stop());localStream=null}
-  audioElements.forEach(a=>{a.pause();a.srcObject=null;a.remove()});audioElements=[];
-  if(peer){peer.destroy();peer=null}
-  dataConn=null;remoteId="";roomId="";
-  setStatus(t("closed"));
-}
-$("createBtn").addEventListener("click",createRoom);
-$("joinBtn").addEventListener("click",joinRoom);
-$("copyBtn").addEventListener("click",copyCode);
-$("audioBtn").addEventListener("click",startAudio);
-$("stopBtn").addEventListener("click",stopAll);
-$("captionBtn").addEventListener("click",()=>captionsStarted?stopCaptions():startCaptions());
-$("clearBtn").addEventListener("click",()=>{$("captions").innerHTML='<div class="empty">'+t("empty")+'</div>'});
-setUiLanguage("tr");
-
-// Screen navigation
-const screenIds={translator:$('translatorContent'),surprise:$('surpriseScreen'),memories:$('memoriesScreen')};
-function showScreen(name){Object.entries(screenIds).forEach(([key,node])=>node.hidden=key!==name);$('tabTranslator').className=name==='translator'?'primary':'secondary';$('tabSurprise').className=name==='surprise'?'primary':'secondary';$('tabMemories').className=name==='memories'?'primary':'secondary';}
-$('tabTranslator').addEventListener('click',()=>showScreen('translator'));$('tabSurprise').addEventListener('click',()=>showScreen('surprise'));$('tabMemories').addEventListener('click',()=>showScreen('memories'));
-// Drag the golden retriever and manta ray together for a hug
-const hugScene=$('hugScene'),dog=$('dogCharacter'),ray=$('rayCharacter');let activeDrag=null,dragOffset={x:0,y:0},hugDone=false;
-function localCenter(el){const r=el.getBoundingClientRect(),s=hugScene.getBoundingClientRect();return{x:r.left-s.left+r.width/2,y:r.top-s.top+r.height/2}}
-function checkHug(){if(hugDone)return;const a=localCenter(dog),b=localCenter(ray);if(Math.hypot(a.x-b.x,a.y-b.y)<145){hugDone=true;const w=hugScene.clientWidth;dog.style.left=(w/2-dog.offsetWidth-4)+'px';dog.style.right='auto';ray.style.left=(w/2+4)+'px';ray.style.right='auto';dog.style.top='112px';ray.style.top='112px';hugScene.classList.add('hugging');for(let i=0;i<24;i++){const heart=document.createElement('span');heart.className='float-heart';heart.textContent=['💗','💕','💖','♡'][i%4];heart.style.left=(Math.random()*86+7)+'%';heart.style.top=(Math.random()*60+22)+'%';hugScene.appendChild(heart);setTimeout(()=>heart.remove(),1900)}setTimeout(()=>$('secretPanel').hidden=false,950)}}
-[dog,ray].forEach(el=>{el.addEventListener('pointerdown',e=>{activeDrag=el;const r=el.getBoundingClientRect();dragOffset={x:e.clientX-r.left,y:e.clientY-r.top};el.setPointerCapture(e.pointerId)});el.addEventListener('pointermove',e=>{if(activeDrag!==el||hugDone)return;const s=hugScene.getBoundingClientRect();let x=e.clientX-s.left-dragOffset.x,y=e.clientY-s.top-dragOffset.y;x=Math.max(0,Math.min(s.width-el.offsetWidth,x));y=Math.max(55,Math.min(s.height-el.offsetHeight-35,y));el.style.left=x+'px';el.style.right='auto';el.style.top=y+'px';checkHug()});el.addEventListener('pointerup',()=>activeDrag=null);el.addEventListener('pointercancel',()=>activeDrag=null)});
-$('unlockButton').addEventListener('click',()=>{if($('secretCode').value.trim().toLowerCase()==='gim'){$('secretFeedback').textContent='You unlocked a little love note! 💗';$('envelopePanel').hidden=false}else $('secretFeedback').textContent='Not quite. Try again ♡'});
-$('envelopeButton').addEventListener('click',()=>{$('surpriseLetter').hidden=!$('surpriseLetter').hidden;$('envelopeButton').textContent=$('surpriseLetter').hidden?'💌':'💖'});
-let pageIndex=0;const pages=[...document.querySelectorAll('.scrap-page')];function setPage(n){pageIndex=(n+pages.length)%pages.length;pages.forEach((p,i)=>p.classList.toggle('active',i===pageIndex));$('pageCount').textContent=(pageIndex+1)+' / '+pages.length}$('prevPage').addEventListener('click',()=>setPage(pageIndex-1));$('nextPage').addEventListener('click',()=>setPage(pageIndex+1));
-
-</script>
-</body>
-</html>
+:root{--ink:#563e50;--muted:#987f90;--pink:#f4a9c4;--rose:#e985aa;--cream:#fffaf6;--lilac:#eee5f8;--line:#f2dce6;--green:#9bbda8;--shadow:0 18px 50px #9e66831b}*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:'DM Sans',sans-serif;background:radial-gradient(ellipse at 8% 8%,#ffe0eb 0,transparent 32%),radial-gradient(ellipse at 92% 15%,#e9e1f7 0,transparent 29%),linear-gradient(145deg,#fff7f4,#fff0f5 55%,#f8f0fc);min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}.app{max-width:1120px;margin:auto;padding:22px 18px 110px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.brand{display:flex;align-items:center;gap:11px}.logo{width:44px;height:44px;border-radius:16px;background:linear-gradient(145deg,#f6b7ce,#d8c2ef);display:grid;place-items:center;font-size:23px;box-shadow:0 7px 18px #d48eaf44}.brand h1{font:700 27px 'Playfair Display',serif;margin:0;letter-spacing:-.5px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:1px}.top-pill{background:#ffffffa8;border:1px solid #fff;border-radius:30px;padding:9px 13px;font-size:12px;color:#96798c}.hero{background:linear-gradient(120deg,#fffaf7dd,#fff0f6e8 60%,#f1eafaed);border:1px solid #fff;border-radius:28px;padding:25px 26px;box-shadow:var(--shadow);position:relative;overflow:hidden;margin-bottom:18px}.hero:after{content:'✿';position:absolute;right:25px;top:-22px;font-size:110px;color:#eeb5cb55;transform:rotate(18deg)}.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#c17c9b;font-weight:800}.hero h2{font:700 clamp(26px,5vw,39px) 'Playfair Display',serif;margin:8px 0}.hero p{margin:0;color:var(--muted);font-size:14px;max-width:560px;line-height:1.6}.tabs{display:flex;gap:9px;margin:18px 0;overflow:auto;padding-bottom:3px}.tab{white-space:nowrap;border-radius:15px;background:#ffffff9c;border:1px solid #fff;padding:12px 17px;color:#92798b;font-weight:700;font-size:13px}.tab.active{background:#e991b2;color:white;box-shadow:0 8px 20px #df91b34c}.panel{display:none}.panel.active{display:block}.card{background:#ffffffd9;border:1px solid #fff;border-radius:24px;padding:20px;box-shadow:var(--shadow)}.card h3{font:700 21px 'Playfair Display',serif;margin:0 0 7px}.sub{font-size:12px;color:var(--muted);line-height:1.5}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.btn{border-radius:14px;padding:12px 16px;background:#f7e5ed;color:#9d5f7d;font-weight:800;font-size:13px}.btn.primary{background:linear-gradient(135deg,#ee9fbd,#dba9d4);color:white;box-shadow:0 8px 18px #d68cac44}.btn.soft{background:#f1ebf8;color:#8b76a4}.btn:disabled{opacity:.45;cursor:not-allowed}.field{border:1px solid var(--line);background:#fffafc;border-radius:13px;padding:12px 13px;color:var(--ink);outline:none;min-width:0}.field:focus{border-color:#e8a5c1;box-shadow:0 0 0 3px #f7dce8}.chat-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.room-box{background:#fff8fb;border:1px solid var(--line);padding:15px;border-radius:18px;margin:13px 0}.room-code{font:800 25px 'DM Sans';letter-spacing:5px;color:#cb7a9d}.messages{height:270px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:13px;background:#fff9fc;border-radius:18px;border:1px solid var(--line);margin:14px 0}.msg{max-width:88%;padding:11px 13px;border-radius:15px;background:white;border:1px solid #f5e3eb;font-size:13px;line-height:1.45}.msg.mine{align-self:flex-end;background:#fbeaf1}.msg .who{font-size:10px;color:#bd7d9b;font-weight:800;margin-bottom:4px}.msg .translated{color:#947e90;border-top:1px solid #f4e4eb;margin-top:6px;padding-top:6px}.compose{display:flex;gap:8px}.compose input{flex:1}.status{font-size:11px;color:#9b8493;margin-top:8px}.surprise{min-height:440px;position:relative;overflow:hidden;background:radial-gradient(ellipse at center,#fff 0,#fff7fb 54%,#f6eaf7 100%);border-radius:24px;border:1px solid white;margin-top:14px}.surprise:before,.surprise:after{content:'✿';position:absolute;color:#e7b2ca88;font-size:70px}.surprise:before{left:18px;top:18px}.surprise:after{right:20px;bottom:10px}.character{position:absolute;width:170px;height:190px;touch-action:none;user-select:none;cursor:grab;display:grid;place-items:center;filter:drop-shadow(0 14px 12px #98678326);transition:transform .25s}.character:active{cursor:grabbing}.dog{left:12%;top:115px}.ray{right:12%;top:120px}.character svg{width:100%;height:100%;overflow:visible}.hug .dog{transform:translateX(105px) scale(.94) rotate(-5deg)!important}.hug .ray{transform:translateX(-105px) scale(.94) rotate(5deg)!important}.surprise-title{text-align:center;padding:22px 12px 0;position:relative;z-index:2}.surprise-title h3{font:700 25px 'Playfair Display';margin:0 0 5px}.surprise-title p{font-size:12px;color:var(--muted);margin:0}.prompt{margin:12px auto 0;background:#fff;border:1px solid #f2dce6;border-radius:16px;padding:12px 17px;width:max-content;max-width:90%;font:600 13px 'Playfair Display';color:#a56888}.hint{text-align:center;position:absolute;bottom:17px;width:100%;font-size:11px;color:#aa8a9d}.secret{display:flex;justify-content:center;gap:8px;margin-top:14px}.secret input{width:125px;text-align:center;letter-spacing:3px}.letter{display:none;margin:14px auto 0;max-width:500px;background:#fffdf5;border:1px solid #f0dfc5;border-radius:18px;padding:20px;font:15px/1.7 'Playfair Display';white-space:pre-wrap}.letter.show{display:block}.hearts{position:absolute;pointer-events:none;animation:float 1.8s ease-out forwards;font-size:22px}@keyframes float{to{transform:translateY(-120px) scale(1.5);opacity:0}}.memory-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}.memory-item{background:#fff9fc;border:1px solid var(--line);border-radius:17px;padding:10px;overflow:hidden}.memory-item img{width:100%;height:145px;object-fit:cover;border-radius:12px}.memory-item p{font:14px 'Playfair Display';margin:9px 2px 3px;white-space:pre-wrap}.memory-empty{padding:30px;text-align:center;color:#aa91a2;font-size:13px;grid-column:1/-1}.footer{text-align:center;color:#b095a7;font-size:10px;margin-top:24px}.tiny{font-size:10px;color:#a88d9f}.hide{display:none!important}
+@media(max-width:650px){.app{padding:15px 13px 95px}.hero{padding:21px 19px}.chat-grid{grid-template-columns:1fr}.card{padding:16px}.character{width:135px;height:155px}.dog{left:4%;top:140px}.ray{right:4%;top:145px}.hug .dog{transform:translateX(76px) scale(.92)!important}.hug .ray{transform:translateX(-76px) scale(.92)!important}.surprise{min-height:430px}.memory-grid{grid-template-columns:1fr 1fr}.brand h1{font-size:24px}}
+</style></head><body><main class="app">
+<header class="top"><div class="brand"><div class="logo">♡</div><div><h1>İkiDil</h1><small>two hearts, two languages</small></div></div><div class="top-pill">☁︎ little moments, together</div></header>
+<section class="hero"><div class="eyebrow">A little world for two</div><h2>Uzaklıkları kelimelerle kapat. ♡</h2><p>Konuş, anlaş, anı biriktir. Her şey sizin küçük dünyanız için özenle bir arada.</p></section>
+<nav class="tabs"><button class="tab active" data-tab="chat">☏ Sohbet</button><button class="tab" data-tab="surprise">♡ Sürpriz</button><button class="tab" data-tab="memory">✿ Anı defteri</button></nav>
+<section class="panel active" id="chat"><div class="card"><h3>Birbirinize bağlanın</h3><div class="sub">Bir oda oluşturun ya da arkadaşınızın koduyla katılın.</div><div class="room-box"><div class="row"><button class="btn primary" id="createRoom">＋ Oda oluştur</button><input class="field" id="joinCode" maxlength="6" placeholder="6 haneli kod" style="width:140px;text-transform:uppercase"><button class="btn" id="joinRoom">Katıl</button></div><div class="status" id="roomStatus">Henüz bir odaya bağlı değilsiniz.</div><div class="room-code hide" id="roomCode"></div></div>
+<div class="chat-grid"><div><label class="tiny">Senin dilin</label><select class="field" id="myLang" style="width:100%;margin-top:5px"><option value="TR">Türkçe</option><option value="EN">English</option></select></div><div><label class="tiny">Karşı tarafın dili</label><select class="field" id="theirLang" style="width:100%;margin-top:5px"><option value="EN">English</option><option value="TR">Türkçe</option></select></div></div>
+<div class="row" style="margin-top:13px"><button class="btn soft" id="micBtn">🎙 Mikrofonu aç</button><button class="btn" id="clearChat">Geçmişi temizle</button><span class="tiny" id="micStatus">Mikrofon kapalı</span></div><div class="messages" id="messages"><div class="memory-empty">Henüz mesaj yok. İlk merhaba sizden gelsin. ♡</div></div><div class="compose"><input class="field" id="messageInput" placeholder="Bir şeyler yaz..." autocomplete="off"><button class="btn primary" id="sendBtn">Gönder ↗</button></div><div class="status">Not: Sesli görüşme için iki cihazda da mikrofon izni gerekir. Tarayıcı desteği cihaza göre değişebilir.</div></div></section>
+<section class="panel" id="surprise"><div class="card"><div class="surprise-title"><h3>Minik sürpriz dünyası</h3><p>İki karakteri birbirine yaklaştır, gerisini onlara bırak.</p><div class="prompt">“Who is the most precious person in my life?”</div></div><div class="surprise" id="playground">
+<div class="character dog" id="dog" aria-label="Golden retriever"><svg viewBox="0 0 180 190"><ellipse cx="90" cy="171" rx="55" ry="9" fill="#e8c7d6" opacity=".5"/><path d="M48 74Q22 52 28 105Q31 132 58 121M132 74Q158 52 152 105Q149 132 122 121" fill="#c8894e" stroke="#a96d3e" stroke-width="4"/><ellipse cx="90" cy="106" rx="56" ry="61" fill="#e8b66f"/><ellipse cx="90" cy="122" rx="36" ry="34" fill="#f7d9a6"/><ellipse cx="69" cy="94" rx="7" ry="9" fill="#513b32"/><ellipse cx="111" cy="94" rx="7" ry="9" fill="#513b32"/><circle cx="71" cy="91" r="2" fill="white"/><circle cx="113" cy="91" r="2" fill="white"/><ellipse cx="90" cy="116" rx="10" ry="7" fill="#49352f"/><path d="M90 123Q83 136 73 128M90 123Q97 136 107 128" fill="none" stroke="#9d5c52" stroke-width="3" stroke-linecap="round"/><path d="M45 152Q90 169 135 152L130 175Q90 190 50 175Z" fill="#d99155"/><path d="M64 151Q90 162 116 151" fill="none" stroke="#f9e2b7" stroke-width="7" stroke-linecap="round"/></svg></div>
+<div class="character ray" id="ray" aria-label="Manta ray"><svg viewBox="0 0 190 180"><ellipse cx="95" cy="155" rx="62" ry="8" fill="#d8c8e9" opacity=".5"/><path d="M95 62Q55 18 6 47Q24 93 64 111Q75 135 95 143Q115 135 126 111Q166 93 184 47Q135 18 95 62Z" fill="#8b83bd" stroke="#70689f" stroke-width="4"/><path d="M95 67Q70 39 29 53Q54 83 83 99Q91 111 95 118Q99 111 107 99Q136 83 161 53Q120 39 95 67Z" fill="#b8b0dc"/><path d="M74 112Q65 145 84 147M116 112Q125 145 106 147" fill="none" stroke="#70689f" stroke-width="5" stroke-linecap="round"/><ellipse cx="75" cy="91" rx="5" ry="7" fill="#413c63"/><ellipse cx="115" cy="91" rx="5" ry="7" fill="#413c63"/><circle cx="76" cy="89" r="1.8" fill="white"/><circle cx="116" cy="89" r="1.8" fill="white"/><path d="M86 105Q95 112 104 105" fill="none" stroke="#625b8b" stroke-width="2.5" stroke-linecap="round"/><path d="M95 140Q92 157 100 164" fill="none" stroke="#70689f" stroke-width="4" stroke-linecap="round"/></svg></div><div class="hint">☝︎ Karakterleri parmağınla sürükle</div></div>
+<div class="secret"><input class="field" id="secretCode" placeholder="gizli kod"><button class="btn soft" id="unlock">Mektubu aç ♡</button></div><article class="letter" id="letter">Seninle konuştuğum her an, uzaklık biraz daha küçülüyor. Bazen tek bir kelime, bazen küçük bir gülümseme... Hepsi benim için saklamaya değer bir anıya dönüşüyor. İyi ki varsın. ♡</article></div></section>
+<section class="panel" id="memory"><div class="card"><h3>Anı defteriniz ✿</h3><div class="sub">Fotoğraf ve küçük notlar ekleyin. Bu sürümde anılar bu cihazın tarayıcısında saklanır.</div><div class="row" style="margin-top:15px"><input class="field" type="file" id="photoInput" accept="image/*" style="max-width:220px"><input class="field" id="memoryNote" placeholder="Bu anıya bir not yaz..." style="flex:1"><button class="btn primary" id="saveMemory">Anıyı ekle ＋</button></div><div class="memory-grid" id="memoryGrid"><div class="memory-empty">İlk anınız burada yerini bekliyor. ♡</div></div></div></section>
+<div class="footer">made with ♡ · İkiDil</div></main>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script><script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);let peer=null,conn=null,call=null,localStream=null,recognition=null,roomId=null;const WORKER_URL='https://YOUR-CLOUDFLARE-WORKER.workers.dev';
+function status(t){$('roomStatus').textContent=t}function addMessage(who,original,translated,mine=false){const box=$('messages');const empty=box.querySelector('.memory-empty');if(empty)empty.remove();const el=document.createElement('div');el.className='msg'+(mine?' mine':'');const a=document.createElement('div');a.className='who';a.textContent=who;const b=document.createElement('div');b.textContent=original;el.append(a,b);if(translated){const c=document.createElement('div');c.className='translated';c.textContent=translated;el.append(c)}box.append(el);box.scrollTop=box.scrollHeight}
+async function translate(text,target){if(!WORKER_URL.includes('YOUR-CLOUDFLARE')){try{const r=await fetch(WORKER_URL+'/translate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:[text],target_lang:target==='TR'?'TR':'EN-US'})});if(r.ok){const j=await r.json();return j.translations?.[0]?.text||text}}catch(e){console.warn(e)}}return text}
+function sendPacket(data){if(conn&&conn.open)conn.send(data)}async function sendText(){const text=$('messageInput').value.trim();if(!text)return; $('messageInput').value='';const target=$('theirLang').value;addMessage('Sen · '+$('myLang').selectedOptions[0].text,text,'Çeviri hazırlanıyor…',true);const translated=await translate(text,target);const last=$('messages').lastElementChild;if(last?.lastElementChild?.classList.contains('translated'))last.lastElementChild.textContent=translated;sendPacket({type:'text',from:'Karşı taraf',original:text,translated});}
+$('sendBtn').addEventListener('click',sendText);$('messageInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendText()});$('clearChat').addEventListener('click',()=>{$('messages').innerHTML='<div class="memory-empty">Sohbet temizlendi. Yeni bir merhaba? ♡</div>'});
+function setupPeer(){return new Promise((resolve,reject)=>{peer=new Peer(undefined,{debug:1});peer.on('open',id=>resolve(id));peer.on('error',reject);peer.on('connection',c=>{conn=c;wireConn();});peer.on('call',async incoming=>{try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});localStream=stream;call=incoming;call.answer(stream);call.on('stream',remote=>playRemote(remote));}catch(e){status('Mikrofon izni verilmedi.');}})})}
+function wireConn(){conn.on('open',()=>status('Odaya bağlandınız. ♡'));conn.on('data',d=>{if(d.type==='text')addMessage(d.from||'Karşı taraf',d.original,d.translated,false)});conn.on('close',()=>status('Bağlantı kapandı.'));}
+$('createRoom').addEventListener('click',async()=>{try{status('Oda hazırlanıyor…');const id=await setupPeer();roomId=id.slice(-6).toUpperCase();$('roomCode').textContent=roomId;$('roomCode').classList.remove('hide');status('Oda hazır. Bu kodu arkadaşınla paylaş.');}catch(e){status('Oda oluşturulamadı. İnternet bağlantısını kontrol et.')}});
+$('joinRoom').addEventListener('click',async()=>{const code=$('joinCode').value.trim().toUpperCase();if(code.length!==6){status('Lütfen 6 karakterli oda kodunu gir.');return}try{status('Bağlanılıyor…');if(!peer)await setupPeer();conn=peer.connect(code,{reliable:true});wireConn();}catch(e){status('Bağlantı kurulamadı. Kodu kontrol et.')}});
+function playRemote(stream){let audio=document.getElementById('remoteAudio');if(!audio){audio=document.createElement('audio');audio.id='remoteAudio';audio.autoplay=true;document.body.append(audio)}audio.srcObject=stream;audio.play().catch(()=>{});}
+$('micBtn').addEventListener('click',async()=>{try{if(!navigator.mediaDevices?.getUserMedia)throw Error('Mikrofon desteklenmiyor');if(!localStream)localStream=await navigator.mediaDevices.getUserMedia({audio:true});$('micStatus').textContent='Mikrofon açık';$('micBtn').textContent='🎙 Mikrofon açık';if(call){call.close()}if(peer&&conn){call=peer.call(conn.peer,localStream);call.on('stream',playRemote)}if(!('webkitSpeechRecognition'in window)&&!('SpeechRecognition'in window)){$('micStatus').textContent='Mikrofon açık · Otomatik yazıya çeviri bu tarayıcıda desteklenmiyor';return}const SR=window.SpeechRecognition||window.webkitSpeechRecognition;recognition=new SR();recognition.lang=$('myLang').value==='TR'?'tr-TR':'en-US';recognition.continuous=true;recognition.interimResults=false;recognition.onresult=async e=>{const text=e.results[e.results.length-1][0].transcript;const translated=await translate(text,$('theirLang').value);addMessage('Sen · ses',text,translated,true);sendPacket({type:'text',from:'Karşı taraf · ses',original:text,translated})};recognition.onerror=e=>$('micStatus').textContent='Konuşma tanıma: '+e.error;recognition.start();}catch(e){$('micStatus').textContent='Mikrofon açılamadı: '+e.message}});
+// Tabs
+ document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===btn.dataset.tab))}));
+// Drag characters and trigger hug
+const playground=$('playground');let dragging=null,offset={x:0,y:0};function pos(el){const r=el.getBoundingClientRect(),p=playground.getBoundingClientRect();return{x:r.left+r.width/2-p.left,y:r.top+r.height/2-p.top}}function checkHug(){const a=pos($('dog')),b=pos($('ray'));const close=Math.hypot(a.x-b.x,a.y-b.y)<175;playground.classList.toggle('hug',close);if(close&&!playground.dataset.hug){playground.dataset.hug='1';for(let i=0;i<8;i++){const h=document.createElement('span');h.className='hearts';h.textContent=['♡','♥','💗'][i%3];h.style.left=(42+Math.random()*16)+'%';h.style.top=(45+Math.random()*15)+'%';playground.append(h);setTimeout(()=>h.remove(),1900)}}if(!close)delete playground.dataset.hug}
+['dog','ray'].forEach(id=>{const el=$(id);el.addEventListener('pointerdown',e=>{dragging=el;const r=el.getBoundingClientRect();offset.x=e.clientX-r.left;offset.y=e.clientY-r.top;el.setPointerCapture(e.pointerId)});el.addEventListener('pointermove',e=>{if(dragging!==el)return;const p=playground.getBoundingClientRect();el.style.left=Math.max(0,Math.min(p.width-el.offsetWidth,e.clientX-p.left-offset.x))+'px';el.style.right='auto';el.style.top=Math.max(80,Math.min(p.height-el.offsetHeight-25,e.clientY-p.top-offset.y))+'px';checkHug()});el.addEventListener('pointerup',()=>{dragging=null;checkHug()});});
+$('unlock').addEventListener('click',()=>{$('letter').classList.toggle('show',$('secretCode').value.trim().toLowerCase()==='gim');if(!$('letter').classList.contains('show'))alert('Kod doğru değil, tekrar dene. ♡')});$('secretCode').addEventListener('keydown',e=>{if(e.key==='Enter')$('unlock').click()});
+// Memory book, local to this browser
+const KEY='ikidil_memories_v1';function loadMemories(){let items=[];try{items=JSON.parse(localStorage.getItem(KEY)||'[]')}catch{}const grid=$('memoryGrid');grid.innerHTML='';if(!items.length){grid.innerHTML='<div class="memory-empty">İlk anınız burada yerini bekliyor. ♡</div>';return}items.slice().reverse().forEach(item=>{const card=document.createElement('div');card.className='memory-item';if(item.image){const img=document.createElement('img');img.src=item.image;card.append(img)}const p=document.createElement('p');p.textContent=item.note||'Küçük bir anı ♡';card.append(p);grid.append(card)})}
+$('saveMemory').addEventListener('click',()=>{const file=$('photoInput').files[0],note=$('memoryNote').value.trim();if(!file&&!note){alert('Bir fotoğraf veya not ekle.');return}const save=image=>{try{const items=JSON.parse(localStorage.getItem(KEY)||'[]');if(items.length>=20)throw Error('En fazla 20 anı saklanabilir.');items.push({image,note,date:Date.now()});localStorage.setItem(KEY,JSON.stringify(items));$('memoryNote').value='';$('photoInput').value='';loadMemories()}catch(e){alert(e.message||'Anı kaydedilemedi. Depolama alanı dolmuş olabilir.')}};if(file){if(file.size>1.5*1024*1024){alert('Fotoğraf 1,5 MB altında olmalı.');return}const reader=new FileReader();reader.onload=()=>save(reader.result);reader.onerror=()=>alert('Fotoğraf okunamadı.');reader.readAsDataURL(file)}else save('')});loadMemories();
+})();</script></body></html>
